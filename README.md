@@ -81,6 +81,16 @@ The script uses **`cdifCore-frame.jsonld`** to frame JSON-LD documents into the 
 - **[metadataBuildingBlocks](https://github.com/Cross-Domain-Interoperability-Framework/metadataBuildingBlocks)** — Source building block schemas, SHACL rules, and profile definitions
 - **[validation](https://github.com/Cross-Domain-Interoperability-Framework/validation)** — Framing, batch validation, conformance checking, harvesting, and DCAT conversion tools
 
+## Changelog — v1.1.2
+
+Patch over `v1.1.1`. One SHACL change in `coreRules.shacl`; no schema or example
+content changed.
+
+- **Short DefinedTerm labels are accepted** — the minimum length of a term's
+  `schema:name` drops from 3 characters to 1, so labels such as `Fe`, `pH` or `Ka`
+  are no longer rejected. An empty label is still rejected. The change only relaxes
+  validation.
+
 ## Changelog — v1.1.0
 
 Released 2026-09-10 as `v1.1.0`. Content synced from the CDIF
