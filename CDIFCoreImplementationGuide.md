@@ -590,9 +590,9 @@ CHOICE at least one of two options:
 
 ### **contentUrl**
 
-- **Cardinality:** Required
+- **Cardinality:** Required, except on a bundle distribution (one also typed `schema:Collection`), where it is optional
 - **Content:** string.uri
-- **Description:** Expected to be an http uri that will directly GET the content of the resource described by this metadata record, in the format specified by the encodingFormat property, and conforming to any specifications identified in the dcterms:conformsTo property. Equivalent to dcat:accessURL.  A landing page url (dcat:landingPage) should be placed in the Dataset/schema:url property.
+- **Description:** Expected to be an http uri that will directly GET the content of the resource described by this metadata record, in the format specified by the encodingFormat property, and conforming to any specifications identified in the dcterms:conformsTo property. Equivalent to dcat:accessURL.  A landing page url (dcat:landingPage) should be placed in the Dataset/schema:url property. A bundle that can only be retrieved indirectly (for example through an API that returns a time-limited signed URL, or a landing page) has no href to publish, so a distribution typed `schema:Collection` may omit contentUrl. It must instead list its member files in `schema:hasPart` (see the CDIF Manifest profile), and if it omits contentUrl the Dataset must give a landing page in `schema:url`.
 
 ### **name**
 
