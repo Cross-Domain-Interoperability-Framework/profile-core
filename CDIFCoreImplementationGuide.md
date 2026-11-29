@@ -130,26 +130,29 @@ To address this issue, CDIF recommends that statements about the metadata record
 
 ```json
 {
-  "@context": [
-    "https://schema.org",
-    {
-      "dcterms": "http://purl.org/dc/terms/",
-      "ex": "https://example.com/99152/"
-    }
-  ],
+  "@context": {
+    "schema": "http://schema.org/",
+    "dcterms": "http://purl.org/dc/terms/",
+    "dcat": "http://www.w3.org/ns/dcat#",
+    "prov": "http://www.w3.org/ns/prov#",
+    "ex": "https://example.com/99152/"
+  },
   "@id": "ex:URIforNode1",
-  "@type": "appropriate schema.org type",
-  "identifier": "ex:URIforDescribedResource",
-  "name": "unique title for the resource",
-  "description": "Description of the resource",
-  "subjectOf": {
+  "@type": ["schema:Dataset"],
+  "schema:identifier": "ex:URIforDescribedResource",
+  "schema:name": "unique title for the resource",
+  "schema:description": "Description of the resource",
+  "schema:dateModified": "2017-05-23",
+  "schema:license": ["https://creativecommons.org/licenses/by/4.0/"],
+  "schema:url": "https://example.com/99152/landing-page",
+  "schema:subjectOf": {
     "@id": "ex:URIforNode2",
-    "@type": "Dataset",
-    "additionalType": "dcat:CatalogRecord",
-    "sdDatePublished": "2017-05-23",
-    "about": { "@id": "ex:URIforNode1" },
-    "description": "metadata about documentation for ex:URIforDescribedResource",
-    "dcterms:conformsTo": { "@id": "https://w3id.org/cdif/core/2.0" }
+    "@type": ["schema:Dataset"],
+    "schema:additionalType": [{ "@id": "dcat:CatalogRecord" }],
+    "schema:sdDatePublished": "2017-05-23",
+    "schema:about": { "@id": "ex:URIforNode1" },
+    "schema:description": "metadata about documentation for ex:URIforDescribedResource",
+    "dcterms:conformsTo": [{ "@id": "https://w3id.org/cdif/core/2.0" }]
   }
 }
 ```
@@ -940,9 +943,9 @@ CHOICE (at least one of identifier, name, or funder
 
 ### **additionalType**
 
-- **Cardinality:** Required – "dcat:CatalogRecord", Repeatable
-- **Description:** The subjectOf/Dataset with information about the metadata record must have an additional type `dcat:CatalogRecord` declared, to distinguish it from other possible schema:subjectOf or schema:Dataset instances.
-- **Content:** string
+- **Cardinality:** Required – must contain `{"@id": "dcat:CatalogRecord"}`, Repeatable
+- **Description:** The subjectOf/Dataset with information about the metadata record must have an additional type `dcat:CatalogRecord` declared, to distinguish it from other possible schema:subjectOf or schema:Dataset instances. Give it as the IRI reference `{"@id": "dcat:CatalogRecord"}`: the string `"dcat:CatalogRecord"` is a literal, not the class, and fails validation.
+- **Content:** array of string or [object reference](#object-reference), containing `{"@id": "dcat:CatalogRecord"}`
 
 ### **about**
 
