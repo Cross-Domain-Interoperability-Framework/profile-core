@@ -615,6 +615,12 @@ CHOICE at least one of two options:
 - **Content:** string:MIME Type
 - **Description:** Identifier for format from a registry
 
+### **contentSize**
+
+- **Cardinality:** Optional
+- **Content:** string
+- **Description:** File size of the download, preferably a byte count (e.g. "245000"); a size with a unit such as "2.5 MB" is accepted. This is the one file-size property in CDIF: a file inside an archive uses the same property (see the Manifest profile).
+
 ### **spdx:checksum**
 
 - **Cardinality:** Optional
