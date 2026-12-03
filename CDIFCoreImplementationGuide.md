@@ -106,6 +106,8 @@ Incorrect (SHACL will flag):
 
 Any property with a 1..\* or 0..\* cardinality has values that are always implemented as arrays. This makes client processing easier because tests for single or array values are not necessary. If a property is ‘repeatable’, then assume the implementation is an array (JSON list).
 
+The self-contained [Codelist](https://github.com/Cross-Domain-Interoperability-Framework/profile-codelist) and [Concept Scheme](https://github.com/Cross-Domain-Interoperability-Framework/profile-conceptscheme) modules are an exception: they follow SKOS practice, in which some properties accept either a single value or an array, and which form each property takes is set per property, as stated in each profile's implementation guide.
+
 ## Namespace prefixes and JSON validation.
 
 [^ Back to TOC](#table-of-contents)
