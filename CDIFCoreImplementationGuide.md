@@ -1025,7 +1025,7 @@ Object representing a person.
 
 * **Cardinality:** Optional
 * **Content:** [ContactPoint](#contactpoint)
-* **Description:** email is required property if a contactPoint is included. Schema.org allows telephone and postal contacts as well.
+* **Description:** A contact point must give an email or a schema:url. Schema.org allows telephone and postal contacts as well.
 
 ### **sameAs**
 
@@ -1323,7 +1323,7 @@ This is the type used for links that have an associated semantic conveyed by the
 |-|-|-|
 |`@type`|**Required**, Repeatable|string.uri; the list must include 'LinkRole'|
 |`linkRelationship`|**Required**|string or [DefinedTerm](#defined-term)|
-|`target`|**Required**|[EntryPoint](#entrypoint)|
+|`target`|Optional|[EntryPoint](#entrypoint)|
 
 ### **@type**
 
@@ -1338,7 +1338,7 @@ This is the type used for links that have an associated semantic conveyed by the
 
 ### **target**
 
-* **Cardinality:** Required
+* **Cardinality:** Optional
 * **Content:** [EntryPoint](#entrypoint)
 * **Description:** URL for link target, along with a label and encoding format for the target resource.
 
