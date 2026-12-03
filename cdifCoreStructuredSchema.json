@@ -10,7 +10,8 @@
       "description": "JSON-LD context declaring namespace prefixes used in the metadata record.",
       "properties": {
         "schema": {
-          "const": "http://schema.org/"
+          "const": "http://schema.org/",
+          "description": "Must be http://schema.org/ (http, not https). https://schema.org/ is a different IRI: under it schema:Dataset expands to a term no CDIF shape targets, and this const rejects it. Many generators emit an https schema.org context, so check it first when a record fails here (review G11)."
         },
         "dcterms": {
           "const": "http://purl.org/dc/terms/"
@@ -67,7 +68,7 @@
       "description": "The URI for the resource should be the @id value for the root of the JSON instance document tree. Must be an IRI (e.g. https://doi.org/..., urn:..., or a relative URI like #localid). Note that this identifier can be interpreted to identify the resource that is the subject of this metadata record, or the JSON-LD object that is the digital object containing the metadata information."
     },
     "@type": {
-      "description": "The types of the described resource. The array must include schema:Dataset. Further types may be added, from schema.org (e.g. schema:Collection, schema:SoftwareSourceCode, schema:Product) or from other vocabularies (e.g. dcat:Dataset), so a record can state its domain or catalogue types alongside the schema.org one.",
+      "description": "The types of the described resource. The array must include schema:Dataset. Further types may be added, from schema.org (e.g. schema:Collection, schema:SoftwareSourceCode, schema:Product) or from other vocabularies (e.g. dcat:Dataset), so a record can state its domain or catalogue types alongside the schema.org one. dcat:CatalogRecord is not one of them: a catalog record is marked by schema:additionalType {\"@id\": \"dcat:CatalogRecord\"}, never by @type.",
       "type": "array",
       "items": {
         "type": "string"
@@ -78,6 +79,14 @@
       "minItems": 1,
       "contains": {
         "const": "schema:Dataset"
+      },
+      "not": {
+        "contains": {
+          "enum": [
+            "dcat:CatalogRecord",
+            "http://www.w3.org/ns/dcat#CatalogRecord"
+          ]
+        }
       }
     },
     "schema:name": {
@@ -489,6 +498,10 @@
                     "default": "not specified"
                   },
                   {
+                    "$ref": "#/$defs/ObjectReference",
+                    "description": "a reference to a terms-of-service document"
+                  },
+                  {
                     "$ref": "#/$defs/Reference"
                   }
                 ]
@@ -498,6 +511,10 @@
                 "anyOf": [
                   {
                     "type": "string"
+                  },
+                  {
+                    "$ref": "#/$defs/ObjectReference",
+                    "description": "a reference to the service description document"
                   },
                   {
                     "$ref": "#/$defs/Reference"
@@ -985,8 +1002,15 @@
             "minItems": 1
           },
           "schema:identifier": {
-            "$ref": "#/$defs/Identifier",
-            "description": "identifier for a particular grant"
+            "description": "identifier for a particular grant: a PropertyValue, or a plain string (a URI or a grant number), as on Dataset, Person and Organization (review IG-1.1-grantIdentifier).",
+            "anyOf": [
+              {
+                "$ref": "#/$defs/Identifier"
+              },
+              {
+                "type": "string"
+              }
+            ]
           },
           "schema:description": {
             "type": "string",
@@ -1100,7 +1124,7 @@
     },
     "schema:subjectOf": {
       "type": "object",
-      "description": "see https://github.com/Cross-Domain-Interoperability-Framework/Discovery/issues/13 for discussion on how to make assertion about the sample registration and metadata distinct from statements about the physical object",
+      "description": "A catalog record, the metadata about a CDIF description. It is typed schema:Dataset and marked as a catalog record by the IRI reference {\"@id\": \"dcat:CatalogRecord\"} in schema:additionalType. dcat:CatalogRecord is never an @type, on this node or any other (review G1). See https://github.com/Cross-Domain-Interoperability-Framework/Discovery/issues/13 for discussion on how to make assertion about the sample registration and metadata distinct from statements about the physical object",
       "properties": {
         "@type": {
           "type": "array",
@@ -1109,6 +1133,14 @@
           },
           "contains": {
             "const": "schema:Dataset"
+          },
+          "not": {
+            "contains": {
+              "enum": [
+                "dcat:CatalogRecord",
+                "http://www.w3.org/ns/dcat#CatalogRecord"
+              ]
+            }
           },
           "minItems": 1
         },
@@ -1135,6 +1167,10 @@
         "@id": {
           "type": "string",
           "description": "identifier for the metadata record"
+        },
+        "schema:description": {
+          "type": "string",
+          "description": "Free-text description of the metadata record -- what it is and where it came from, not the resource it describes. Declared so the property the implementation guide documents is type-checked (review IG-1.1-crDescription)."
         },
         "schema:about": {
           "$ref": "#/$defs/ObjectReference",
@@ -1430,7 +1466,7 @@
       "additionalProperties": false
     },
     "Identifier": {
-      "description": "Properties for a schema.org identifier (schema:PropertyValue pattern).\n**Union-type policy:** In CDIF profile UML models an attribute typed as\nschema:Identifier / schema:PropertyValue is represented by a single attribute\nof that class type. The JSON Schema implementation permits the property value\nto be EITHER a plain string (interpreted as the bare identifier value) OR a\nfull schema:PropertyValue object (with explicit @type, propertyID, value).\nConsumers should accept either form.\n",
+      "description": "Properties for a schema.org identifier (schema:PropertyValue pattern).\n**Union-type policy:** In CDIF profile UML models an attribute typed as\nschema:Identifier / schema:PropertyValue is represented by a single attribute\nof that class type. This block is the schema:PropertyValue object: @type and\nschema:value or schema:url are required. A plain string is accepted only where\nthe using schema adds its own string branch, as cdifCore does for the\nDataset's schema:identifier (review IG-1.5-schemaIdentifier).\n",
       "type": "object",
       "properties": {
         "@type": {
