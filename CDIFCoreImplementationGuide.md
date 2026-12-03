@@ -126,7 +126,7 @@ To avoid this ambiguity, CDIF adopts the convention that the [schema.org](http:
 
 Given this convention, when the metadata record is processed, the processor should use the schema:identifier as subject of triples about the subject of the metadata record to avoid ambiguity. In addition, this convention would suggest that if a schema:identifier property is present, the \@id property should be interpreted to identify the JSON object that is the representation of the node in the knowledge graph. In practice JSON-LD processors use the \@id as the subject of triples generated from a JSON-LD object. A 'purist' approach would require a level of indirection to assert that the \@id is about the thing identified by the schema:identifier. JSON-LD processors don't do this, so standard practice is to make the \@id the identifier for the described resource, requiring understanding that it identifies two things—the rdf object at that graph node, and the thing in the world described by the content of that node. This has worked for the most part because metadata providers have been quite lax in providing information about the provenance of the metadata node, and in particular the conformance criteria that were followed in generating the content of that node.
 
-To address this issue, CDIF recommends that statements about the metadata record (the JSON object) as a distinct entity should be made using a separate identified node object. This node object is typed as a schema:Dataset, with additionalType [dcat:CatalogRecord](https://www.w3.org/TR/vocab-dcat-3/#Class:Catalog_Record) recognizing that the DCAT v3 specification uses that element to address this precise issue. This node can be embedded in the Dataset metadata using the subjectOf property, and approach used in the accompanying JSON schema and examples, or implemented as a separate free standing graph node linked to the dataset object via the 'about' [object reference](#object-reference).
+To address this issue, CDIF recommends that statements about the metadata record (the JSON object) as a distinct entity should be made using a separate identified node object. This node object is typed as a schema:Dataset, with additionalType [dcat:CatalogRecord](https://www.w3.org/TR/vocab-dcat-3/#Class:Catalog_Record) recognizing that the DCAT v3 specification uses that element to address this precise issue. This node MUST be embedded in the Dataset metadata using the subjectOf property, the approach used in the accompanying JSON schema and examples, and is linked back to the dataset object via the 'about' [object reference](#object-reference). A free standing catalog record node linked to the dataset only by 'about' is valid RDF, but fails the JSON Schema, which requires schema:subjectOf.
 
 ```json
 {
@@ -216,7 +216,7 @@ required</strong><br />
 contains: PropertyValue</td>
 <td><strong>1..*<br />
 required</strong><br />
-contains: PropertyValue</td>
+contains: PropertyValue or PropertyValueSpecification</td>
 <td><strong>1..*<br />
 required</strong><br />
 contains: PropertyValue</td>
@@ -245,7 +245,7 @@ string</td>
 <td>Textual description</td>
 <td>-</td>
 <td>0..1<br />
-string, default: "missing"</td>
+string</td>
 <td>-</td>
 </tr>
 <tr>
@@ -260,8 +260,8 @@ array of strings</td>
 <td><strong>schema:propertyID</strong></td>
 <td>Identifier for the property concept</td>
 <td>0..1<br />
-string<br />
-(identifier scheme name)</td>
+string | {@id}<br />
+(identifier scheme name; URI-shaped values must be {@id})</td>
 <td>0..*<br />
 array of: string | {@id} | DefinedTerm</td>
 <td><strong>1..*<br />
@@ -482,7 +482,7 @@ CHOICE at least one of two options:
 ### **additionalType**
 
 - **Cardinality:** Optional, Repeatable
-- **Content:** string or [DefinedTerm](#defined-term)
+- **Content:** string, [object reference](#object-reference), [DefinedTerm](#defined-term) or skos:Concept; URI-shaped values must be `{"@id": "..."}` (see [URI-shape values](#uri-shape-values-in-propertyid-and-additionaltype))
 - **Description:** Use to assert semantics for the JSON object using concepts from other vocabularies. Type assertions here are purely for semantic information, and do not imply presence of properties assigned to a class in some other vocabulary.
 
 ### **sameAs**
@@ -524,7 +524,7 @@ CHOICE at least one of two options:
 ### **keywords**
 
 - **Cardinality:** Optional, Repeatable
-- **Content:** string or [DefinedTerm](#defined-term)
+- **Content:** string, [object reference](#object-reference), [DefinedTerm](#defined-term) or skos:Concept
 - **Description:** Keywords are an array of strings, an array of schema:DefinedTerms, or some combination of these. If you have information about a controlled vocabulary from which keywords come from, use schema:DefinedTerm to descibe that keyword. This allowed variability complicates parsing the metadata record; recommend using DefinedTerm for all keywords if any of them are from a known vocabulary, otherwise an array of strings.
 
 ### **creator**
@@ -740,7 +740,7 @@ CHOICE (at least one of identifier, name, or funder
 ### **additionalType**
 
 - **Cardinality:** Optional, Repeatable
-- **Content:** string or [DefinedTerm](#defined-term)
+- **Content:** string, [object reference](#object-reference), [DefinedTerm](#defined-term) or skos:Concept; URI-shaped values must be `{"@id": "..."}` (see [URI-shape values](#uri-shape-values-in-propertyid-and-additionaltype))
 - **Description:** other type names or identifiers to classify an organization in more detail
 
 ### **alternateName**
@@ -861,6 +861,12 @@ CHOICE (at least one of identifier, name, or funder
 
 - Provides information to request data through a web accessible service endpoint. This implementation uses the schema.org Action to document url or url template and parameters. At this point, schema is set up for one action-- an HTTP Get that requests data. The url template parameters (in curly brackets '{}') specify query parameters to filter the source data, request particular output formats or other options offered by the interface.
 
+### **@type**
+
+- **Cardinality:** Required – 'WebAPI', Repeatable
+- **Content:** string.uri
+- **Description:** rdf:type; the list must contain schema:WebAPI.
+
 ### **serviceType**
 
 - **Cardinality:** Required
@@ -869,7 +875,7 @@ CHOICE (at least one of identifier, name, or funder
 
 ### **termsOfService**
 
-- **Cardinality:** Required, Repeatable
+- **Cardinality:** Required
 - **Content:** string or [LabeledLink](#labeled-link)
 - **Description:** Description of access privileges required to use the API, e.g. registration, licensing, payments. Note that access constraints applying to all distributions of the resource should be specified in the access constraints for the resource description as a whole.
 
@@ -882,7 +888,7 @@ CHOICE (at least one of identifier, name, or funder
 ### **potentialAction**
 
 - **Cardinality:** Required, Repeatable
-- **Content:** [object reference](#object-reference), [Action](#action)
+- **Content:** [Action](#action)
 - **Description:** Description of the operations offered by the interface.
 
 # Data types used for CDIF Core
@@ -1019,19 +1025,47 @@ CHOICE (at least one of identifier, name, or funder
 ### **inDefinedTermSet**
 
 - **Cardinality:** Optional
-- **Content:** string
+- **Content:** string or [object reference](#object-reference)
 - **Description:** Name for the controlled vocabulary responsible for this keyword.
 
 ## EntryPoint
 
 [^ Back to TOC](#table-of-contents)
 
-- Use to document the URL that is the target for invoking an action, or that is the target object of a link relationship.
+- Use to document the URL that is the target for invoking an action, or that is the target object of a link relationship. The two uses have different shapes: the target of an [Action](#action) is a URL template for a service request, and the target of a [LinkRole](#linkrole) is a plain URL with a label and format.
 
 ### **@type**
 
 - **Cardinality:** Required – "EntryPoint", Repeatable
 - **Content:** string. Uri
+
+Properties for the target of an [Action](#action):
+
+### **urlTemplate**
+
+- **Cardinality:** Required
+- **Content:** string
+- **Description:** A templated URL; parameters are enclosed in curly braces ({..}) and must be documented in the query-input of the Action. The template should be consistent with URI Template (https://datatracker.ietf.org/doc/html/rfc6570).
+
+### **httpMethod**
+
+- **Cardinality:** Optional, Repeatable
+- **Content:** string, one of GET, PUT, POST, PATCH, DELETE, COPY, HEAD, OPTIONS, PROPFIND
+- **Description:** HTTP method for the request; only applicable if the protocol is http or a protocol that tunnels on http.
+
+### **contentType**
+
+- **Cardinality:** Optional, Repeatable
+- **Content:** string, MIME Type
+- **Description:** The supported content type(s) for responses from the service endpoint.
+
+### **description**
+
+- **Cardinality:** Optional
+- **Content:** string
+- **Description:** Text description of the request target.
+
+Properties for the target of a [LinkRole](#linkrole):
 
 ### **encodingFormat**
 
@@ -1047,7 +1081,7 @@ CHOICE (at least one of identifier, name, or funder
 
 ### **url**
 
-- **Cardinality:** Required
+- **Cardinality:** Optional (recommended)
 - **Content:** string.url
 - **Description:** Locator that can be used to retrieve the target resource on the Web.
 
@@ -1062,7 +1096,7 @@ CHOICE (at least one of identifier, name, or funder
 
 ### **url**
 
-- **Cardinality:** Required
+- **Cardinality:** Required if \@type contains 'CreativeWork'
 - **Content:** string:uri
 - **Description:** URL for web location to GET the resource
 
@@ -1077,6 +1111,18 @@ CHOICE (at least one of identifier, name, or funder
 - **Cardinality:** Optional
 - **Content:** string
 - **Description:** Text description of the linked resource.
+
+### **dcat:hadRole**
+
+- **Cardinality:** Optional
+- **Content:** dcat:Role node, string, [object reference](#object-reference), [DefinedTerm](#defined-term) or skos:Concept
+- **Description:** Role of the related resource, for a link that expresses a typed relationship; a plain labeled link such as a license omits it.
+
+### **dcterms:relation**
+
+- **Cardinality:** Optional
+- **Content:** [object reference](#object-reference) (recommended) or string.uri
+- **Description:** The related resource, as distinct from schema:url, the presentation URL of the link itself.
 
 ## LinkRole
 
@@ -1125,12 +1171,17 @@ CHOICE (at least one of identifier, name, or funder
 ### **propertyID**
 
 - **Cardinality:** Optional
-- **Content:** string:uri
+- **Content:** string or [object reference](#object-reference); URI-shaped values must be `{"@id": "..."}` (see [URI-shape values](#uri-shape-values-in-propertyid-and-additionaltype))
 - **Description:** In this context for the schema:PropertyValue, this field is an identifier for the identifier schema, e.g. DOI, ARK. Get values from https://registry.identifiers.org/registry/ for interoperability
 
 ## spdx:Checksum
 
 [^ Back to TOC](#table-of-contents)
+
+### **@type**
+
+- **Cardinality:** Required – 'spdx:Checksum', Repeatable
+- **Content:** string.uri
 
 ### **spdx:algorithm**
 
