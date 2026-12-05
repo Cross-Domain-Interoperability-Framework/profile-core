@@ -8,40 +8,37 @@ The JSON syntax is defined by the [ECMA JSON specification](https://www.ecma-in
 
 # Table of contents
 
-* [Model](#model)
-* [Notes on schema.org implementation](#notes-on-schemaorg-implementation)
-
-  * [JSON-LD @type](#json-ld-type)
-  * [URI-shape values in `propertyID` and `additionalType`](#uri-shape-values-in-propertyid-and-additionaltype)
-  * [Repeating values](#repeating-values)
-  * [Namespace prefixes and JSON validation.](#namespace-prefixes-and-json-validation)
-  * [Use of dcat:CatalogRecord](#use-of-dcatcatalogrecord)
-  * [identifier and version identify different things](#identifier-and-version-identify-different-things)
-  * [Polymorphism of PropertyValue](#polymorphism-of-propertyvalue)
-* [Namespaces](#namespaces)
-* [Classes](#classes)
-
-  * [Base Class DataSet](#base-class-dataset)
-  * [dcat:CatalogRecord](#dcatcatalogrecord)
-  * [DataCatalog](#datacatalog)
-  * [Data Download](#data-download)
-  * [Web API](#web-api)
-  * [Action](#action)
-  * [PropertyValueSpecification](#propertyvaluespecification)
-  * [Organization](#organization)
-  * [Person](#person)
-  * [MonetaryGrant](#monetarygrant)
-* [Value types](#value-types)
-
-  * [Object reference](#object-reference)
-  * [ContactPoint](#contactpoint)
-  * [Contributor](#contributor)
-  * [Defined Term](#defined-term)
-  * [EntryPoint](#entrypoint)
-  * [Labeled Link](#labeled-link)
-  * [LinkRole](#linkrole)
-  * [PropertyValue-(identifier)](#propertyvalue-identifier)
-  * [spdx:Checksum](#spdxchecksum)
+- [Model](#model)
+- [Notes on schema.org implementation](#notes-on-schemaorg-implementation)
+  - [JSON-LD @type](#json-ld-type)
+  - [URI-shape values in `propertyID` and `additionalType`](#uri-shape-values-in-propertyid-and-additionaltype)
+  - [Repeating values](#repeating-values)
+  - [Namespace prefixes and JSON validation.](#namespace-prefixes-and-json-validation)
+  - [Use of dcat:CatalogRecord](#use-of-dcatcatalogrecord)
+  - [identifier and version identify different things](#identifier-and-version-identify-different-things)
+  - [Polymorphism of PropertyValue](#polymorphism-of-propertyvalue)
+- [Namespaces](#namespaces)
+- [Classes](#classes)
+  - [Base Class DataSet](#base-class-dataset)
+  - [dcat:CatalogRecord](#dcatcatalogrecord)
+  - [DataCatalog](#datacatalog)
+  - [Data Download](#data-download)
+  - [Web API](#web-api)
+  - [Action](#action)
+  - [PropertyValueSpecification](#propertyvaluespecification)
+  - [Organization](#organization)
+  - [Person](#person)
+  - [MonetaryGrant](#monetarygrant)
+- [Value types](#value-types)
+  - [Object reference](#object-reference)
+  - [ContactPoint](#contactpoint)
+  - [Contributor](#contributor)
+  - [Defined Term](#defined-term)
+  - [EntryPoint](#entrypoint)
+  - [Labeled Link](#labeled-link)
+  - [LinkRole](#linkrole)
+  - [PropertyValue-(identifier)](#propertyvalue-identifier)
+  - [spdx:Checksum](#spdxchecksum)
 
 # Model
 
@@ -53,7 +50,7 @@ The information model for the base core profile is defined in the [cdifBook](htt
 
 ## JSON-LD @type
 
-JSON-LD every graph node has a @type property that specifies the rdf:type for the node. This type has implications for the properties expected to be found in the content of the node, and should convey the intention of the kind of thing the node is intended to represent. In the CDIF JSON-LD implementation, most of the @types are taken from the schema.org vocabulary, but there are a few exceptions for content items that do not map to the schema.org vocabulary. The @type is always serialised as an array \[JSON list] to allow for extensions that add additional typing.
+JSON-LD every graph node has a @type property that specifies the rdf:type for the node. This type has implications for the properties expected to be found in the content of the node, and should convey the intention of the kind of thing the node is intended to represent. In the CDIF JSON-LD implementation, most of the @types are taken from the schema.org vocabulary, but there are a few exceptions for content items that do not map to the schema.org vocabulary. The @type is always serialised as an array [JSON list] to allow for extensions that add additional typing.
 
 ## URI-shape values in `propertyID` and `additionalType`
 
@@ -68,11 +65,11 @@ This profile's SHACL rules (`coreRules.shacl`) do not check this rule in general
 Correct:
 
 ```json
-"schema:additionalType": \[
+"schema:additionalType": [
     { "@id": "dcat:CatalogRecord" },
     "material-sample"
 ],
-"schema:propertyID": \[
+"schema:propertyID": [
     { "@id": "https://qudt.org/vocab/quantitykind/Temperature" }
 ]
 ```
@@ -80,8 +77,8 @@ Correct:
 Incorrect (of these, this profile's SHACL flags only the `"dcat:CatalogRecord"` string):
 
 ```json
-"schema:additionalType": \["dcat:CatalogRecord"],
-"schema:propertyID": \["https://qudt.org/vocab/quantitykind/Temperature"]
+"schema:additionalType": ["dcat:CatalogRecord"],
+"schema:propertyID": ["https://qudt.org/vocab/quantitykind/Temperature"]
 ```
 
 ## Repeating values
@@ -98,7 +95,7 @@ The self-contained [Codelist](https://github.com/Cross-Domain-Interoperability-F
 
 Namespace prefixes are explicitly used in the example documents so that the JSON schema can validate instance documents. JSON Schema validates the literal JSON structure -- property names, nesting, value types. Several features of JSON-LD can cause a semantically correct document to fail JSON Schema checks. The same property can appear as "schema:name", "name", or "http://schema.org/name" depending on the @context. A JSON Schema that checks for "schema:name" will reject a document that uses "name", even though both mean the same thing. See [Validating CDIF Profile Metadata](https://github.com/Cross-Domain-Interoperability-Framework/validation/blob/main/docs/CDIF-profiles-metadata-validation.md) for a detailed discussion of validation processes for CDIF metadata, and the use of framing to validate JSON-LD instances using different [JSON-LD forms](https://www.w3.org/TR/json-ld11/#forms-of-json-ld) or custom context documents.
 
-The JSON Schema validates **one metadata record at a time**: the document root must be a single `schema:Dataset` node with the mandatory properties at the top level. A multi-record bundle packaged as `{ "@graph": \[ ... ] }` -- the natural output of many harvesters and federated catalogues -- will fail JSON Schema validation immediately, because `@graph` is not in the schema's property list. This is purely a packaging mismatch: the bundled records may be perfectly valid individually, and SHACL (which operates on the RDF graph rather than the JSON tree) will still pass them. Before JSON-Schema validation, extract each `schema:Dataset` record from the graph using JSON-LD framing. The `FrameAndValidate.py` script and `cdifCore-frame.jsonld` frame in this repository do exactly this -- framing a document against the CDIF frame and extracting the dataset node out of `@graph` -- and can be run with `--validate` to frame and JSON-Schema-validate in one step.
+The JSON Schema validates **one metadata record at a time**: the document root must be a single `schema:Dataset` node with the mandatory properties at the top level. A multi-record bundle packaged as `{ "@graph": [ ... ] }` -- the natural output of many harvesters and federated catalogues -- will fail JSON Schema validation immediately, because `@graph` is not in the schema's property list. This is purely a packaging mismatch: the bundled records may be perfectly valid individually, and SHACL (which operates on the RDF graph rather than the JSON tree) will still pass them. Before JSON-Schema validation, extract each `schema:Dataset` record from the graph using JSON-LD framing. The `FrameAndValidate.py` script and `cdifCore-frame.jsonld` frame in this repository do exactly this -- framing a document against the CDIF frame and extracting the dataset node out of `@graph` -- and can be run with `--validate` to frame and JSON-Schema-validate in one step.
 
 ## Use of dcat:CatalogRecord
 
@@ -124,21 +121,21 @@ To address this issue, CDIF recommends that statements about the metadata record
     "ex": "https://example.com/99152/"
   },
   "@id": "ex:URIforNode1",
-  "@type": \["schema:Dataset"],
+  "@type": ["schema:Dataset"],
   "schema:identifier": "ex:URIforDescribedResource",
   "schema:name": "unique title for the resource",
   "schema:description": "Description of the resource",
   "schema:dateModified": "2017-05-23",
-  "schema:license": \["https://creativecommons.org/licenses/by/4.0/"],
+  "schema:license": ["https://creativecommons.org/licenses/by/4.0/"],
   "schema:url": "https://example.com/99152/landing-page",
   "schema:subjectOf": {
     "@id": "ex:URIforNode2",
-    "@type": \["schema:Dataset"],
-    "schema:additionalType": \[{ "@id": "dcat:CatalogRecord" }],
+    "@type": ["schema:Dataset"],
+    "schema:additionalType": [{ "@id": "dcat:CatalogRecord" }],
     "schema:sdDatePublished": "2017-05-23",
     "schema:about": { "@id": "ex:URIforNode1" },
     "schema:description": "metadata about documentation for ex:URIforDescribedResource",
-    "dcterms:conformsTo": \[{ "@id": "https://w3id.org/cdif/core/2.0" }]
+    "dcterms:conformsTo": [{ "@id": "https://w3id.org/cdif/core/2.0" }]
   }
 }
 ```
@@ -157,8 +154,8 @@ To address this issue, CDIF recommends that statements about the metadata record
 
 Conflating the two costs one of them:
 
-* Record only the stable identifier, and the work is not reproducible: the content moved underneath the citation, and a later reader cannot recover what was actually used.
-* Record only the version, and the reference rots: it points at a superseded snapshot when the reader wanted the dataset.
+- Record only the stable identifier, and the work is not reproducible: the content moved underneath the citation, and a later reader cannot recover what was actually used.
+- Record only the version, and the reference rots: it points at a superseded snapshot when the reader wanted the dataset.
 
 So a record describing a specific revision should carry **both** — `schema:identifier` for the thing that persists, `schema:version` for the state in hand — and a consumer resolving one should not assume it has the other.
 
@@ -197,13 +194,13 @@ The following table compared the properties and requirements for this schema.org
 <tr>
 <td><strong>@type</strong></td>
 <td>Type declaration (must contain schema:PropertyValue)</td>
-<td><strong>1..\*<br />
+<td><strong>1..*<br />
 required</strong><br />
 contains: PropertyValue</td>
-<td><strong>1..\*<br />
+<td><strong>1..*<br />
 required</strong><br />
 contains: PropertyValue or PropertyValueSpecification</td>
-<td><strong>1..\*<br />
+<td><strong>1..*<br />
 required</strong><br />
 contains: PropertyValue</td>
 </tr>
@@ -238,7 +235,7 @@ string</td>
 <td><strong>schema:alternateName</strong></td>
 <td>Alternative names</td>
 <td>-</td>
-<td>0..\*<br />
+<td>0..*<br />
 array of strings</td>
 <td>-</td>
 </tr>
@@ -248,9 +245,9 @@ array of strings</td>
 <td>0..1<br />
 string | {@id}<br />
 (identifier scheme name; URI-shaped values must be {@id})</td>
-<td>0..\*<br />
+<td>0..*<br />
 array of: string | {@id} | DefinedTerm</td>
-<td><strong>1..\*<br />
+<td><strong>1..*<br />
 required</strong><br />
 array of: string | {@id} | DefinedTerm;<br />
 minItems: 1</td>
@@ -327,7 +324,7 @@ number</td>
 
 [^ Back to TOC](#table-of-contents)
 
-\-Namespace prefixes use in CDIF Core schema.org JSON-LD objects are specified by this JSON-LD context, which must be declared in every instance document. Note that the correct namespace URI for schema.org is ‘http’, not ‘https’. The https://schema.org/ uri identifies the schema.org context document, not the namespace. This example context includes all the namespaces used in any cdif profile:
+Namespace prefixes used in CDIF Core schema.org JSON-LD objects are specified by this JSON-LD context, which must be declared in every instance document. Note that the correct namespace URI for schema.org is ‘http’, not ‘https’. The https://schema.org/ uri identifies the schema.org context document, not the namespace. This example context includes all the namespaces used in any cdif profile:
 
 ```json
 "@context": {
@@ -463,7 +460,7 @@ CHOICE at least one of two options:
 
 * **Cardinality:** Required
 * **Content:** [Dataset/dcat:CatalogRecord](#dcatcatalogrecord)
-* **Description:** This property contains information about the metadata record itself, as opposed to the resource the record describes. See Uses of dcat:CatalogRecord and https://github.com/Cross-Domain-Interoperability-Framework/Discovery/issues/13 for discussion on how to make assertion about the metadata record distinct from statements about the described resource. Use the dcat:CatalogRecord as additionalType to distinguish this schema:Dataset from the schema:Dataset about a described external resource. see [https://cross-domain-interoperability-framework.github.io/cdifbook/metadata/contentmodel.html#properties-for-metadata-management](https://cross-domain-interoperability-framework.github.io/cdifbook/metadata/contentmodel.html#properties-for-metadata-management). Introduction of this is novel for schema.org implementations.
+* **Description:** This property contains information about the metadata record itself, as opposed to the resource the record describes. See Uses of dcat:CatalogRecord and https://github.com/Cross-Domain-Interoperability-Framework/Discovery/issues/13 for discussion on how to make assertion about the metadata record distinct from statements about the described resource. Use the dcat:CatalogRecord as additionalType to distinguish this schema:Dataset from the schema:Dataset about a described external resource. see <https://cross-domain-interoperability-framework.github.io/cdifbook/metadata/contentmodel.html#properties-for-metadata-management>. Introduction of this is novel for schema.org implementations.
 
 **Optional Dataset properties** <a id="optional-dataset-properties"></a>
 
@@ -534,12 +531,12 @@ CHOICE at least one of two options:
 * **Description:** Other parties who played a role in production of dataset. When the contributor's role can be stated, use a [Contributor](#contributor) `schema:Role`: it names the role in `schema:roleName` and holds the person or organisation in its own `schema:contributor`. Give a bare Person, Organization or object reference only when no role is known.
 
 ```json
-"schema:contributor": \[
+"schema:contributor": [
   {
-    "@type": \["schema:Role"],
+    "@type": ["schema:Role"],
     "schema:roleName": "data curator",
     "schema:contributor": {
-      "@type": \["schema:Person"],
+      "@type": ["schema:Person"],
       "schema:name": "Ana Example"
     }
   }
@@ -571,10 +568,10 @@ CHOICE at least one of two options:
 * **Description:** Brief information about instruments, software or experimental protocols used. In CDIF Core each item is a minimal `prov:Activity`: its `@type` must include `prov:Activity`, and the only other property Core describes is `prov:used`, whose values are strings (an IRI or a free-text name) or object references. A fuller description of the activity, with agents, instruments, methods, times and chaining, is defined in the [CDIF Provenance profile](https://github.com/Cross-Domain-Interoperability-Framework/profile-provenance-draft/blob/main/CDIFProvenanceImplementationGuide.md#provwasgeneratedby).
 
 ```json
-"prov:wasGeneratedBy": \[
+"prov:wasGeneratedBy": [
   {
-    "@type": \["prov:Activity"],
-    "prov:used": \[
+    "@type": ["prov:Activity"],
+    "prov:used": [
       "Malvern Mastersizer 3000 laser diffraction analyser",
       {"@id": "https://example.org/protocols/grain-size-v2"}
     ]
@@ -1115,7 +1112,7 @@ Structures used as property values, which are not classes in their own right.
 
 Linked data is implemented in rdf using URIs to reference objects that might be located in other parts of a graph, or remotely and accessed online. In the JSON-LD implementation, simply using a URI string as the value of a property does not create such a link—the value is simply a string, not the object reference by the URI. An "object ref" is always a string containing the id of the referenced object. Thus
 
-*"schema:funder": "*[*https://ror.org/021nxhr62*](https://ror.org/021nxhr62)*"*
+*"schema:funder": "<https://ror.org/021nxhr62>"*
 
 Does not create a link. Object references are implemented in JSON-LD as object that have a single node identifier as it property.
 
