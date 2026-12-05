@@ -371,58 +371,58 @@ This profile applies to description of resources that can be described using the
 |-|-|-|
 |`@id`|**Required**|string|
 |`@type`|**Required**, Repeatable|string.uri; the list must include "Dataset"|
-|`name`|**Required**|string|
-|`identifier`|**Required**|string.uri or [PropertyValue-(identifier)](#propertyvalue-identifier)|
-|`dateModified`|**Required**|string, ISO 8601 format|
-|`subjectOf`|**Required**|[Dataset/dcat:CatalogRecord](#dcatcatalogrecord)|
-|`conditionsOfAccess`|Required if no license, Repeatable|string, [object reference](#object-reference), or [LabeledLink](#labeled-link)|
-|`license`|Required if no conditionsOfAccess, Repeatable|string, [object reference](#object-reference), or [LabeledLink](#labeled-link)|
-|`url`|Required if no distribution|string.uri|
-|`distribution`|Required if no url, Repeatable|[DataDownload](#data-download) or [WebAPI](#web-api)|
-|`description`|Optional|string|
-|`additionalType`|Optional, Repeatable|string, [object reference](#object-reference), [DefinedTerm](#defined-term) or skos:Concept; URI-shaped values must be `{"@id": "..."}` (see [URI-shape values](#uri-shape-values-in-propertyid-and-additionaltype))|
-|`sameAs`|Optional, Repeatable|string, [object reference](#object-reference), or [PropertyValue](#propertyvalue-identifier)|
-|`version`|Optional|string or number|
-|`inLanguage`|Optional|string|
-|`datePublished`|Optional|string, [ISO 8601 format](https://en.wikipedia.org/wiki/ISO_8601)|
-|`relatedLink`|Optional, Repeatable|[LinkRole](#linkrole)|
-|`publishingPrinciples`|Optional, Repeatable|string, [object reference](#object-reference), or [LabeledLink](#labeled-link)|
-|`keywords`|Optional, Repeatable|string, [object reference](#object-reference), [DefinedTerm](#defined-term) or skos:Concept|
-|`creator`|Optional, Repeatable|List of [object reference](#object-reference), [Person](#person), or [Organization](#organization)|
-|`contributor`|Optional, Repeatable|[object reference](#object-reference), [Person](#person), or [Organization](#organization)|
-|`publisher`|Optional|[object reference](#object-reference), [Person](#person), or [Organization](#organization)|
-|`provider`|Optional, Repeatable|[object reference](#object-reference), [Person](#person), or [Organization](#organization)|
-|`funding`|Optional, Repeatable|[MonetaryGrant](#monetarygrant)|
+|`schema:name`|**Required**|string|
+|`schema:identifier`|**Required**|string.uri or [PropertyValue-(identifier)](#propertyvalue-identifier)|
+|`schema:dateModified`|**Required**|string, ISO 8601 format|
+|`schema:subjectOf`|**Required**|[Dataset/dcat:CatalogRecord](#dcatcatalogrecord)|
+|`schema:conditionsOfAccess`|Required if no license, Repeatable|string, [object reference](#object-reference), or [LabeledLink](#labeled-link)|
+|`schema:license`|Required if no conditionsOfAccess, Repeatable|string, [object reference](#object-reference), or [LabeledLink](#labeled-link)|
+|`schema:url`|Required if no distribution|string.uri|
+|`schema:distribution`|Required if no url, Repeatable|[DataDownload](#data-download) or [WebAPI](#web-api)|
+|`schema:description`|Optional|string|
+|`schema:additionalType`|Optional, Repeatable|string, [object reference](#object-reference), [DefinedTerm](#defined-term) or skos:Concept; URI-shaped values must be `{"@id": "..."}` (see [URI-shape values](#uri-shape-values-in-propertyid-and-additionaltype))|
+|`schema:sameAs`|Optional, Repeatable|string, [object reference](#object-reference), or [PropertyValue](#propertyvalue-identifier)|
+|`schema:version`|Optional|string or number|
+|`schema:inLanguage`|Optional|string|
+|`schema:datePublished`|Optional|string, [ISO 8601 format](https://en.wikipedia.org/wiki/ISO_8601)|
+|`schema:relatedLink`|Optional, Repeatable|[LinkRole](#linkrole)|
+|`schema:publishingPrinciples`|Optional, Repeatable|string, [object reference](#object-reference), or [LabeledLink](#labeled-link)|
+|`schema:keywords`|Optional, Repeatable|string, [object reference](#object-reference), [DefinedTerm](#defined-term) or skos:Concept|
+|`schema:creator`|Optional, Repeatable|List of [object reference](#object-reference), [Person](#person), or [Organization](#organization)|
+|`schema:contributor`|Optional, Repeatable|[object reference](#object-reference), [Person](#person), or [Organization](#organization)|
+|`schema:publisher`|Optional|[object reference](#object-reference), [Person](#person), or [Organization](#organization)|
+|`schema:provider`|Optional, Repeatable|[object reference](#object-reference), [Person](#person), or [Organization](#organization)|
+|`schema:funding`|Optional, Repeatable|[MonetaryGrant](#monetarygrant)|
 |`prov:wasGeneratedBy`|Optional, Repeatable|prov:Activity/prov:used|
 |`prov:wasDerivedFrom`|Optional, Repeatable|string, [object reference](#object-reference), [LabeledLink](#labeled-link)|
 
 **Required Properties from cdif Core profile** <a id="required-properties-from-cdif-core-profile"></a>
 
-### **\@id**
+### \@id
 
 * **Cardinality:** Required
 * **Content:** string
 * **Description:** This is an identifier for this node in an rdf graph. JSON-LD key is @id.
 
-### **\@type**
+### \@type
 
 * **Cardinality:** Required, Repeatable
 * **Content:** string.uri; the list must include "Dataset"
 * **Description:** The type property specifies the rdf:type classification. For this implementation, the type is represented with the JSON-LD \@type property, and must include 'Dataset'. JSON-LD key is \@type. Type assertions here should be understood to imply the usage of properties associated with the identified type, whether from schema.org or other vocabularies that might define the type.
 
-### **name**
+### schema:name
 
 * **Cardinality:** Required
 * **Content:** string
 * **Description:** A descriptive name of a dataset (e.g., 'Snow depth in Northern Hemisphere'). The name should uniquely identify the described resource for human use, in the scope of the metadata catalog containing this metadata record. Schema.org property, in namespace 'http://schema.org/'.
 
-### **identifier**
+### schema:identifier
 
 * **Cardinality:** Required
 * **Content:** string.uri or [PropertyValue-(identifier)](#propertyvalue-identifier)
 * **Description:** The primary identifier for the described resource; other identifiers should be listed in the sameAs field. CDIF recommends that if the identifier is a resolvable URI, use the string option; if the identifier is a string that is not a resolvable URI, use the schema:PropertyValue class to provide context for interpreting the identifier. Schema.org property, in namespace 'http://schema.org/'. **This identifier is stable across versions** — it names the dataset's intellectual intention, not the particular revision in hand; see [identifier and version identify different things](#identifier-and-version-identify-different-things).
 
-### **dateModified**
+### schema:dateModified
 
 * **Cardinality:** Required
 * **Content:** string, ISO 8601 format
@@ -430,13 +430,13 @@ This profile applies to description of resources that can be described using the
 
 CHOICE at least one of two options:
 
-### **conditionsOfAccess**
+### schema:conditionsOfAccess
 
 * **Cardinality:** Required if no license, Repeatable
 * **Content:** string, [object reference](#object-reference), or [LabeledLink](#labeled-link)
 * **Description:** Text statement of conditions for use and access; if an online resource documents the restrictions or a URI is used to identify the conditions, recommend using the LabeledLink option, implemented as schema:CreativeWork, to provide a label (name) and an identifier (URI or URL).
 
-### **license**
+### schema:license
 
 * **Cardinality:** Required if no conditionsOfAccess, Repeatable
 * **Content:** string, [object reference](#object-reference), or [LabeledLink](#labeled-link)
@@ -444,19 +444,19 @@ CHOICE at least one of two options:
 
 CHOICE at least one of two options:
 
-### **url**
+### schema:url
 
 * **Cardinality:** Required if no distribution
 * **Content:** string.uri
 * **Description:** Web Location of a page describing the resource (landing page), might provide links or instructions to get resource content; analogous to dcat:landingPage.
 
-### **distribution**
+### schema:distribution
 
 * **Cardinality:** Required if no url, Repeatable
 * **Content:** [DataDownload](#data-download) or [WebAPI](#web-api)
 * **Description:** specifies how to download the data in a specific format or access via a web API. This property describes where to get the data and in what format by using the schema:DataDownload type. If user must access data through a landing page, provide link to landing page in the 'url' property for the dataset, not a distribution contentUrl.
 
-### **subjectOf**
+### schema:subjectOf
 
 * **Cardinality:** Required
 * **Content:** [Dataset/dcat:CatalogRecord](#dcatcatalogrecord)
@@ -464,97 +464,97 @@ CHOICE at least one of two options:
 
 **Optional Dataset properties** <a id="optional-dataset-properties"></a>
 
-### **description**
+### schema:description
 
 * **Cardinality:** Optional
 * **Content:** string
 * **Description:** Abstract describing the content, format, origin, quality or any other aspects of the resource that might be useful to future users evaluating the resource for usage.
 
-### **additionalType**
+### schema:additionalType
 
 * **Cardinality:** Optional, Repeatable
 * **Content:** string, [object reference](#object-reference), [DefinedTerm](#defined-term) or skos:Concept; URI-shaped values must be `{"@id": "..."}` (see [URI-shape values](#uri-shape-values-in-propertyid-and-additionaltype))
 * **Description:** Use to assert semantics for the JSON object using concepts from other vocabularies. Type assertions here are purely for semantic information, and do not imply presence of properties assigned to a class in some other vocabulary.
 
-### **sameAs**
+### schema:sameAs
 
 * **Cardinality:** Optional, Repeatable
 * **Content:** string, [object reference](#object-reference), or [PropertyValue](#propertyvalue-identifier)
 * **Description:** Other identifiers for the dataset, as IRI references, literal strings, or structured identifiers using schema:PropertyValue.
 
-### **version**
+### schema:version
 
 * **Cardinality:** Optional
 * **Content:** string or number
 * **Description:** The version number or identifier for this dataset (text or numeric). The values should sort from oldest to newest using an alphanumeric sort on version strings. **Unlike schema:identifier, this designates one particular version** — the state that was actually used in some context, and therefore the one a reproducible result must cite; see [identifier and version identify different things](#identifier-and-version-identify-different-things).
 
-### **inLanguage**
+### schema:inLanguage
 
 * **Cardinality:** Optional
 * **Content:** string
 * **Description:** The language of the dataset content. Use [ISO 639 code](https://www.loc.gov/standards/iso639-2/php/code_list.php) for language or language:locale
 
-### **datePublished**
+### schema:datePublished
 
 * **Cardinality:** Optional
 * **Content:** string, [ISO 8601 format](https://en.wikipedia.org/wiki/ISO_8601)
 * **Description:** ISO8601 formatted date (and optional time if relevant) when Dataset was made public.
 
-### **relatedLink**
+### schema:relatedLink
 
 * **Cardinality:** Optional, Repeatable
 * **Content:** [LinkRole](#linkrole)
 * **Description:** links to related resources; linkRelationship specifies how the resource is related. Use schema.org LinkRole type for values, with a linkRelationship and target that documents the url and encoding format of the linked content.
 
-### **publishingPrinciples**
+### schema:publishingPrinciples
 
 * **Cardinality:** Optional, Repeatable
 * **Content:** string, [object reference](#object-reference), or [LabeledLink](#labeled-link)
 * **Description:** Policies related to maintenance, update, expected time to live, e.g. FDOF digitalObjectMutability, RDA digitalObjectPolicy, FDOF PersistencyPolicy. If an online resource documents the policies or a URI is used to identify the conditions, recommend using [LabeledLink](#labeled-link), implemented as schema:CreativeWork to provide a label (name) and an identifier (URI or URL).
 
-### **keywords**
+### schema:keywords
 
 * **Cardinality:** Optional, Repeatable
 * **Content:** string, [object reference](#object-reference), [DefinedTerm](#defined-term) or skos:Concept
 * **Description:** Keywords are an array of strings, an array of schema:DefinedTerms, or some combination of these. If you have information about a controlled vocabulary from which keywords come from, use schema:DefinedTerm to descibe that keyword. This allowed variability complicates parsing the metadata record; recommend using DefinedTerm for all keywords if any of them are from a known vocabulary, otherwise an array of strings.
 
-### **creator**
+### schema:creator
 
 * **Cardinality:** Optional, Repeatable
 * **Content:** List of [object reference](#object-reference), [Person](#person), or [Organization](#organization)
 * **Description:** Author or orginator of intellectual content of dataset. Use the JSON-LD @list construct to preserve author order. Use contributor with the Role property to specify other roles related to creation or stewardship of the resource.
 
-### **contributor**
+### schema:contributor
 
 * **Cardinality:** Optional, Repeatable
 * **Content:** [object reference](#object-reference), [Person](#person), or [Organization](#organization)
 * **Description:** Other parties who played a role in production of dataset
 
-### **publisher**
+### schema:publisher
 
 * **Cardinality:** Optional
 * **Content:** [object reference](#object-reference), [Person](#person), or [Organization](#organization)
 * **Description:** Identify Party who made the dataset publicly available
 
-### **provider**
+### schema:provider
 
 * **Cardinality:** Optional, Repeatable
 * **Content:** [object reference](#object-reference), [Person](#person), or [Organization](#organization)
 * **Description:** Party who maintains the distribution options for the dataset (i.e. the hosting web server). If there are multiple distributions from different providers, use the provider property on distribution/DataDownload. Contact information for the provider is important if there are malfunctions in the data access workflow.
 
-### **funding**
+### schema:funding
 
 * **Cardinality:** Optional, Repeatable
 * **Content:** [MonetaryGrant](#monetarygrant)
 * **Description:** Acknowledgement for sources of financial or other material resources important for the creation of the described resource. Allows identification of specific funding instruments (grants, contracts, scholarships…) or institutions providing resources.
 
-### **prov: wasGeneratedBy**
+### prov: wasGeneratedBy
 
 * **Cardinality:** Optional, Repeatable
 * **Content:** prov:Activity/prov:used
 * **Description:** For Discovery profile provide brief information about instruments, software or experimental protocols used, using the value of prov:used either a string or [object reference](#object-reference).
 
-### **prov: wasDerivedFrom**
+### prov: wasDerivedFrom
 
 * **Cardinality:** Optional, Repeatable
 * **Content:** string, [object reference](#object-reference), [LabeledLink](#labeled-link)
@@ -570,62 +570,62 @@ This is the class used to provide information about the metadata record itself.
 |-|-|-|
 |`@id`|**Required**|string.uri|
 |`@type`|**Required**, Repeatable|string.uri; the list must include "Dataset"|
-|`additionalType`|**Required**, Repeatable|array of string or [object reference](#object-reference), containing `{"@id": "dcat:CatalogRecord"}`|
-|`about`|**Required**|[object reference](#object-reference)|
-|`conformsTo`|**Required**, Repeatable|[object reference](#object-reference)|
-|`description`|Optional|string|
-|`maintainer`|Optional|[Person](#person) or [Organization](#organization)|
-|`sdDatePublished`|Optional|ISO 8601 formatted date/datetime|
-|`includedInDataCatalog`|Optional|[DataCatalog](#datacatalog)|
+|`schema:additionalType`|**Required**, Repeatable|array of string or [object reference](#object-reference), containing `{"@id": "dcat:CatalogRecord"}`|
+|`schema:about`|**Required**|[object reference](#object-reference)|
+|`dcterms:conformsTo`|**Required**, Repeatable|[object reference](#object-reference)|
+|`schema:description`|Optional|string|
+|`schema:maintainer`|Optional|[Person](#person) or [Organization](#organization)|
+|`schema:sdDatePublished`|Optional|ISO 8601 formatted date/datetime|
+|`schema:includedInDataCatalog`|Optional|[DataCatalog](#datacatalog)|
 
-### **@id**
+### @id
 
 * **Cardinality:** Required
 * **Content:** string.uri
 * **Description:** Identifier for the metadata record.
 
-### **@type**
+### @type
 
 * **Cardinality:** Required, Repeatable
 * **Content:** string.uri; the list must include "Dataset"
 
-### **additionalType**
+### schema:additionalType
 
 * **Cardinality:** Required, Repeatable
 * **Content:** array of string or [object reference](#object-reference), containing `{"@id": "dcat:CatalogRecord"}`
 * **Description:** The subjectOf/Dataset with information about the metadata record must have an additional type `dcat:CatalogRecord` declared, to distinguish it from other possible schema:subjectOf or schema:Dataset instances. Give it as the IRI reference `{"@id": "dcat:CatalogRecord"}`: the string `"dcat:CatalogRecord"` is a literal, not the class, and fails validation.
 
-### **about**
+### schema:about
 
 * **Cardinality:** Required
 * **Content:** [object reference](#object-reference)
 * **Description:** This must be a reference to the metadata record that this node documents, using the @id of that record.
 
-### **conformsTo**
+### dcterms:conformsTo
 
 * **Cardinality:** Required, Repeatable
 * **Content:** [object reference](#object-reference)
 * **Description:** Identifiers for conformance classes/profiles that the metadata record follows. For CDIF Core this must include 'https://w3id.org/cdif/core/2.0'; a record that also conforms to a higher-level profile (e.g. Discovery) lists that profile's identifier as well.
 
-### **description**
+### schema:description
 
 * **Cardinality:** Optional
 * **Content:** string
 * **Description:** other information about the metadata record that might be useful.
 
-### **maintainer**
+### schema:maintainer
 
 * **Cardinality:** Optional
 * **Content:** [Person](#person) or [Organization](#organization)
 * **Description:** Identification of the agent that maintains the metadata, with contact information. Should include person name and affiliation, or position name and affiliation, or just organization name. e-mail address is preferred contact information.
 
-### **sdDatePublished**
+### schema:sdDatePublished
 
 * **Cardinality:** Optional
 * **Content:** ISO 8601 formatted date/datetime
 * **Description:** date of most recent update to the metadata content
 
-### **includedInDataCatalog**
+### schema:includedInDataCatalog
 
 * **Cardinality:** Optional
 * **Content:** [DataCatalog](#datacatalog)
@@ -641,34 +641,34 @@ An accessible collection of data. The data might be metadata (about other resour
 |-|-|-|
 |`@type`|Optional, Repeatable|string.uri; the list must include 'DataCatalog'|
 |`@id`|Optional|string.uri|
-|`name`|Optional|string|
-|`url`|Optional|string.url|
-|`identifier`|Optional|string.uri or [PropertyValue-(identifier)](#propertyvalue-identifier)|
+|`schema:name`|Optional|string|
+|`schema:url`|Optional|string.url|
+|`schema:identifier`|Optional|string.uri or [PropertyValue-(identifier)](#propertyvalue-identifier)|
 
-### **@type**
+### @type
 
 * **Cardinality:** Optional, Repeatable
 * **Content:** string.uri; the list must include 'DataCatalog'
 
-### **@id**
+### @id
 
 * **Cardinality:** Optional
 * **Content:** string.uri
 * **Description:** identifier for graph node.
 
-### **name**
+### schema:name
 
 * **Cardinality:** Optional
 * **Content:** string
 * **Description:** Label for the data catalog.
 
-### **url**
+### schema:url
 
 * **Cardinality:** Optional
 * **Content:** string.url
 * **Description:** Web Location of a page describing the resource (landing page), might provide links or instructions to get resource content; analogous to dcat:landingPage.
 
-### **identifier**
+### schema:identifier
 
 * **Cardinality:** Optional
 * **Content:** string.uri or [PropertyValue-(identifier)](#propertyvalue-identifier)
@@ -683,71 +683,71 @@ file-based access to a resource via URL; the DataDownload object provides a link
 |property|cardinality|content|
 |-|-|-|
 |`@type`|**Required**, Repeatable|string.uri; the list must include 'schema:DataDownload', other types optional|
-|`contentUrl`|Required, except on a bundle distribution (one also typed `schema:Collection`), where it is optional|string.uri|
+|`schema:contentUrl`|Required, except on a bundle distribution (one also typed `schema:Collection`), where it is optional|string.uri|
 |`@id`|Optional|string:uri|
-|`name`|Optional|string|
-|`description`|Optional|string|
-|`encodingFormat`|Optional, Repeatable|string:MIME Type|
-|`contentSize`|Optional|string|
+|`schema:name`|Optional|string|
+|`schema:description`|Optional|string|
+|`schema:encodingFormat`|Optional, Repeatable|string:MIME Type|
+|`schema:contentSize`|Optional|string|
 |`spdx:checksum`|Optional|[spdx:Checksum](#spdxchecksum)|
 |`dcterms:conformsTo`|Optional, Repeatable|[object reference](#object-reference)|
-|`provider`|Optional, Repeatable|[object reference](#object-reference), [Person](#person), or [Organization](#organization)|
+|`schema:provider`|Optional, Repeatable|[object reference](#object-reference), [Person](#person), or [Organization](#organization)|
 
-### **@id**
+### @id
 
 * **Cardinality:** Optional
 * **Content:** string:uri
 * **Description:** Graph node identifiers are only necessary if the node content will be referenced in other places
 
-### **@type**
+### @type
 
 * **Cardinality:** Required, Repeatable
 * **Content:** string.uri; the list must include 'schema:DataDownload', other types optional
 * **Description:** This is the rdf:type.
 
-### **contentUrl**
+### schema:contentUrl
 
 * **Cardinality:** Required, except on a bundle distribution (one also typed `schema:Collection`), where it is optional
 * **Content:** string.uri
 * **Description:** Expected to be an http uri that will directly GET the content of the resource described by this metadata record, in the format specified by the encodingFormat property, and conforming to any specifications identified in the dcterms:conformsTo property. Equivalent to dcat:accessURL.  A landing page url (dcat:landingPage) should be placed in the Dataset/schema:url property. A bundle that can only be retrieved indirectly (for example through an API that returns a time-limited signed URL, or a landing page) has no href to publish, so a distribution typed `schema:Collection` may omit contentUrl. It must instead list its member files in `schema:hasPart` (see the CDIF Manifest profile), and if it omits contentUrl the Dataset must give a landing page in `schema:url`.
 
-### **name**
+### schema:name
 
 * **Cardinality:** Optional
 * **Content:** string
 * **Description:** String to identify this download option in user interface
 
-### **description**
+### schema:description
 
 * **Cardinality:** Optional
 * **Content:** string
 * **Description:** string providing information to document this download option in user interface
 
-### **encodingFormat**
+### schema:encodingFormat
 
 * **Cardinality:** Optional, Repeatable
 * **Content:** string:MIME Type
 * **Description:** Identifier for format from a registry
 
-### **contentSize**
+### schema:contentSize
 
 * **Cardinality:** Optional
 * **Content:** string
 * **Description:** File size of the download, preferably a byte count (e.g. "245000"); a size with a unit such as "2.5 MB" is accepted. This is the one file-size property in CDIF: a file inside an archive uses the same property (see the Manifest profile).
 
-### **spdx:checksum**
+### spdx:checksum
 
 * **Cardinality:** Optional
 * **Content:** [spdx:Checksum](#spdxchecksum)
 * **Description:** Checksum string that is 'footprint' of the described file to enable testing for file modification. Algorithm used is specified by spdx:algorithm property.
 
-### **dcterms:conformsTo**
+### dcterms:conformsTo
 
 * **Cardinality:** Optional, Repeatable
 * **Content:** [object reference](#object-reference)
 * **Description:** An identifier for a specification that the distribution conforms to. Recommended to enable machine-actionable data access. The target download might conform to more that one profile specification.
 
-### **provider**
+### schema:provider
 
 * **Cardinality:** Optional, Repeatable
 * **Content:** [object reference](#object-reference), [Person](#person), or [Organization](#organization)
@@ -762,36 +762,36 @@ Provides information to request data through a web accessible service endpoint. 
 |property|cardinality|content|
 |-|-|-|
 |`@type`|**Required**, Repeatable|string.uri; the list must include 'WebAPI'|
-|`serviceType`|**Required**|string or [DefinedTerm](#defined-term)|
-|`termsOfService`|**Required**|string or [LabeledLink](#labeled-link)|
-|`potentialAction`|**Required**, Repeatable|[Action](#action)|
-|`documentation`|Optional|string or [LabeledLink](#labeled-link)|
+|`schema:serviceType`|**Required**|string or [DefinedTerm](#defined-term)|
+|`schema:termsOfService`|**Required**|string or [LabeledLink](#labeled-link)|
+|`schema:potentialAction`|**Required**, Repeatable|[Action](#action)|
+|`schema:documentation`|Optional|string or [LabeledLink](#labeled-link)|
 
-### **@type**
+### @type
 
 * **Cardinality:** Required, Repeatable
 * **Content:** string.uri; the list must include 'WebAPI'
 * **Description:** rdf:type; the list must contain schema:WebAPI.
 
-### **serviceType**
+### schema:serviceType
 
 * **Cardinality:** Required
 * **Content:** string or [DefinedTerm](#defined-term)
 * **Description:** Specify the kind of service. Ideally this should be a resolvable identifier. Currently there is no widely adopted registry for serviceType identifiers. Services might be defined at different levels of granularity, and classifications might focus on function, data formats, thematic content, security, or other aspects of the service definition. For interoperability, there must be an external arrangement between data providers and consumers on the strings that will be used to specify service types.
 
-### **termsOfService**
+### schema:termsOfService
 
 * **Cardinality:** Required
 * **Content:** string or [LabeledLink](#labeled-link)
 * **Description:** Description of access privileges required to use the API, e.g. registration, licensing, payments. Note that access constraints applying to all distributions of the resource should be specified in the access constraints for the resource description as a whole.
 
-### **documentation**
+### schema:documentation
 
 * **Cardinality:** Optional
 * **Content:** string or [LabeledLink](#labeled-link)
 * **Description:** A machine-actionable description of a service instance. Examples include OpenAPI documents, OGC Capabilities documents. Software designed to utilise a particular service type will typically include functionality to parse such a description document and engage with the service endpoint. If such a document is available for the service instance providing the resource distribution, it should be included in the distribution metadata.
 
-### **potentialAction**
+### schema:potentialAction
 
 * **Cardinality:** Required, Repeatable
 * **Content:** [Action](#action)
@@ -805,44 +805,44 @@ An operation offered by a [Web API](#web-api), given as a value of its `potentia
 
 |property|cardinality|content|
 |-|-|-|
-|`name`|**Required**|string|
-|`target`|**Required**|[EntryPoint](#entrypoint)|
+|`schema:name`|**Required**|string|
+|`schema:target`|**Required**|[EntryPoint](#entrypoint)|
 |`@type`|Optional, Repeatable|string.uri|
-|`result`|Optional|[DataDownload](#data-download)|
-|`object`|Optional|Thing|
+|`schema:result`|Optional|[DataDownload](#data-download)|
+|`schema:object`|Optional|Thing|
 |`query-input`|Optional, Repeatable|[PropertyValueSpecification](#propertyvaluespecification)|
 
-### **@type**
+### @type
 
 * **Cardinality:** Optional, Repeatable
 * **Content:** string.uri
 * **Description:** The rdf type default is 'Action', but any of these schema.org actions will validate: {Action, AssessAction, ConsumeAction, ControlAction, CreateAction, DeleteAction, FindAction, InteractAction, MoveAction, PlayAction, SearchAction, TransferAction, UpdateAction}
 
-### **name**
+### schema:name
 
 * **Cardinality:** Required
 * **Content:** string
 * **Description:** text label for the action
 
-### **target**
+### schema:target
 
 * **Cardinality:** Required
 * **Content:** [EntryPoint](#entrypoint)
 * **Description:** specifies the request target location and request syntax
 
-### **result**
+### schema:result
 
 * **Cardinality:** Optional
 * **Content:** [DataDownload](#data-download)
 * **Description:** specifies the serialization scheme (encoding format, information model) for the expected representation of the API response. The result describes the *bytes* the service produces; the WebAPI distribution itself describes the *service*. At the Data Description level, when the result is additionally typed `cdi:PhysicalDataSet`, it may carry the physical-realization properties.
 
-### **object**
+### schema:object
 
 * **Cardinality:** Optional
 * **Content:** Thing
 * **Description:** Specifies the resource that is the object (input) of the action. The value is an open ended class (Thing can be anything…) for general description of Actions. When schema:Action (or a subclass) is used to descibe operations for a WebAPI distribution (the normal CDIF usage), the object is implicitly the resource that is the subject of the containing metadata record, so this property would be superfluous.
 
-### **query-input**
+### query-input
 
 * **Cardinality:** Optional, Repeatable
 * **Content:** [PropertyValueSpecification](#propertyvaluespecification)
@@ -856,36 +856,36 @@ Description of the kind of value expected for a parameter value.
 
 |property|cardinality|content|
 |-|-|-|
-|`valueName`|**Required**|string|
-|`description`|**Required**|string|
+|`schema:valueName`|**Required**|string|
+|`schema:description`|**Required**|string|
 |`@type`|Optional, Repeatable|string.uri; the list must include 'PropertyValueSpecification'|
-|`valueRequired`|Optional|boolean|
-|`valuePattern`|Optional|string|
+|`schema:valueRequired`|Optional|boolean|
+|`schema:valuePattern`|Optional|string|
 
-### **@type**
+### @type
 
 * **Cardinality:** Optional, Repeatable
 * **Content:** string.uri; the list must include 'PropertyValueSpecification'
 
-### **valueName**
+### schema:valueName
 
 * **Cardinality:** Required
 * **Content:** string
 * **Description:** This will be used to match the specification to parameters in a template string used to construct a query.
 
-### **description**
+### schema:description
 
 * **Cardinality:** Required
 * **Content:** string
 * **Description:** Explanation of the purpose of the parameter, its range of values, datatype, etc.
 
-### **valueRequired**
+### schema:valueRequired
 
 * **Cardinality:** Optional
 * **Content:** boolean
 * **Description:** Default is true. False if the specified parameter is not required to fill the template.
 
-### **valuePattern**
+### schema:valuePattern
 
 * **Cardinality:** Optional
 * **Content:** string
@@ -900,57 +900,57 @@ An organization acting as an agent for the described resource, or as a person's 
 |property|cardinality|content|
 |-|-|-|
 |`@type`|**Required**, Repeatable|string.uri; the list must include 'Organization'|
-|`name`|Required if no identifier|string|
-|`identifier`|Required if no name|string.uri or [PropertyValue-(identifier)](#propertyvalue-identifier)|
+|`schema:name`|Required if no identifier|string|
+|`schema:identifier`|Required if no name|string.uri or [PropertyValue-(identifier)](#propertyvalue-identifier)|
 |`@id`|Optional|string.uri|
-|`additionalType`|Optional, Repeatable|string, [object reference](#object-reference), [DefinedTerm](#defined-term) or skos:Concept; URI-shaped values must be `{"@id": "..."}` (see [URI-shape values](#uri-shape-values-in-propertyid-and-additionaltype))|
-|`alternateName`|Optional|string|
-|`description`|Optional|string|
-|`sameAs`|Optional, Repeatable|string, [object reference](#object-reference)|
+|`schema:additionalType`|Optional, Repeatable|string, [object reference](#object-reference), [DefinedTerm](#defined-term) or skos:Concept; URI-shaped values must be `{"@id": "..."}` (see [URI-shape values](#uri-shape-values-in-propertyid-and-additionaltype))|
+|`schema:alternateName`|Optional|string|
+|`schema:description`|Optional|string|
+|`schema:sameAs`|Optional, Repeatable|string, [object reference](#object-reference)|
 
-### **@id**
+### @id
 
 * **Cardinality:** Optional
 * **Content:** string.uri
 * **Description:** Identifier for this graph node. Useful to reference this Organization using object references if they appear more that once in the metadata record.
 
-### **@type**
+### @type
 
 * **Cardinality:** Required, Repeatable
 * **Content:** string.uri; the list must include 'Organization'
 * **Description:** rdf:type, list must include Organization, but other schema.org types can be added for more precision: FundingAgency, Consortium, Corporation, EducationalOrganization, FundingScheme, GovernmentOrganization, NGO, Project, ResearchOrganization, defined by enumeration in the schema.
 
-### **name**
+### schema:name
 
 * **Cardinality:** Required if no identifier
 * **Content:** string
 * **Description:** Label for the Organization
 
-### **identifier**
+### schema:identifier
 
 * **Cardinality:** Required if no name
 * **Content:** string.uri or [PropertyValue-(identifier)](#propertyvalue-identifier)
 * **Description:** identifier for organization
 
-### **additionalType**
+### schema:additionalType
 
 * **Cardinality:** Optional, Repeatable
 * **Content:** string, [object reference](#object-reference), [DefinedTerm](#defined-term) or skos:Concept; URI-shaped values must be `{"@id": "..."}` (see [URI-shape values](#uri-shape-values-in-propertyid-and-additionaltype))
 * **Description:** other type names or identifiers to classify an organization in more detail
 
-### **alternateName**
+### schema:alternateName
 
 * **Cardinality:** Optional
 * **Content:** string
 * **Description:** other labels by which the organization might be known
 
-### **description**
+### schema:description
 
 * **Cardinality:** Optional
 * **Content:** string
 * **Description:** Free text description providing additional information about an organization
 
-### **sameAs**
+### schema:sameAs
 
 * **Cardinality:** Optional, Repeatable
 * **Content:** string, [object reference](#object-reference)
@@ -965,64 +965,64 @@ Object representing a person.
 |property|cardinality|content|
 |-|-|-|
 |`@type`|**Required**, Repeatable|string.uri; the list must include 'Person'|
-|`name`|Required if no identifier|string|
-|`identifier`|Required if no name|string.uri or [PropertyValue-(identifier)](#propertyvalue-identifier)|
+|`schema:name`|Required if no identifier|string|
+|`schema:identifier`|Required if no name|string.uri or [PropertyValue-(identifier)](#propertyvalue-identifier)|
 |`@id`|Optional|string.uri|
-|`description`|Optional|string|
-|`alternateName`|Optional|string|
-|`affiliation`|Optional|[Organization](#organization)|
-|`contactPoint`|Optional|[ContactPoint](#contactpoint)|
-|`sameAs`|Optional, Repeatable|string, [object reference](#object-reference)|
+|`schema:description`|Optional|string|
+|`schema:alternateName`|Optional|string|
+|`schema:affiliation`|Optional|[Organization](#organization)|
+|`schema:contactPoint`|Optional|[ContactPoint](#contactpoint)|
+|`schema:sameAs`|Optional, Repeatable|string, [object reference](#object-reference)|
 
-### **@id**
+### @id
 
 * **Cardinality:** Optional
 * **Content:** string.uri
 * **Description:** Identifier for this graph node. Useful to reference this Person using object references if they appear more that once in the metadata record.
 
-### **@type**
+### @type
 
 * **Cardinality:** Required, Repeatable
 * **Content:** string.uri; the list must include 'Person'
 * **Description:** rdf:type for this JSON-LD object.
 
-### **name**
+### schema:name
 
 * **Cardinality:** Required if no identifier
 * **Content:** string
 * **Description:** Label for person that is meaningful for human users, should format consistently. Recommend 'Family Name, Given Name' format.
 
-### **identifier**
+### schema:identifier
 
 * **Cardinality:** Required if no name
 * **Content:** string.uri or [PropertyValue-(identifier)](#propertyvalue-identifier)
 * **Description:** identifier for person, recommend ORCID
 
-### **description**
+### schema:description
 
 * **Cardinality:** Optional
 * **Content:** string
 * **Description:** Other useful information about the person.
 
-### **alternateName**
+### schema:alternateName
 
 * **Cardinality:** Optional
 * **Content:** string
 * **Description:** Other names by which the person is known.
 
-### **affiliation**
+### schema:affiliation
 
 * **Cardinality:** Optional
 * **Content:** [Organization](#organization)
 * **Description:** Organization that the person is associated with.
 
-### **contactPoint**
+### schema:contactPoint
 
 * **Cardinality:** Optional
 * **Content:** [ContactPoint](#contactpoint)
 * **Description:** A contact point must give an email or a schema:url. Schema.org allows telephone and postal contacts as well.
 
-### **sameAs**
+### schema:sameAs
 
 * **Cardinality:** Optional, Repeatable
 * **Content:** string, [object reference](#object-reference)
@@ -1036,38 +1036,38 @@ A source of funding or other material support for the described resource, given 
 
 |property|cardinality|content|
 |-|-|-|
-|`identifier`|Required if no name or funder|string.uri or [PropertyValue-(identifier)](#propertyvalue-identifier)|
-|`name`|Required if no identifer or funder|string|
-|`funder`|Required if no identifier or name|[object reference](#object-reference), [Person](#person), or [Organization](#organization)|
+|`schema:identifier`|Required if no name or funder|string.uri or [PropertyValue-(identifier)](#propertyvalue-identifier)|
+|`schema:name`|Required if no identifer or funder|string|
+|`schema:funder`|Required if no identifier or name|[object reference](#object-reference), [Person](#person), or [Organization](#organization)|
 |`@type`|Optional, Repeatable|string.uri; the list must include 'MonetaryGrant'|
-|`description`|Optional|string|
+|`schema:description`|Optional|string|
 
-### **@type**
+### @type
 
 * **Cardinality:** Optional, Repeatable
 * **Content:** string.uri; the list must include 'MonetaryGrant'
 
 CHOICE (at least one of identifier, name, or funder
 
-### **identifier**
+### schema:identifier
 
 * **Cardinality:** Required if no name or funder
 * **Content:** string.uri or [PropertyValue-(identifier)](#propertyvalue-identifier)
 * **Description:** identifier for a particular grant
 
-### **name**
+### schema:name
 
 * **Cardinality:** Required if no identifer or funder
 * **Content:** string
 * **Description:** title of the grant
 
-### **funder**
+### schema:funder
 
 * **Cardinality:** Required if no identifier or name
 * **Content:** [object reference](#object-reference), [Person](#person), or [Organization](#organization)
 * **Description:** the person or organization that sponsors or grants the acknowledged funding.
 
-### **description**
+### schema:description
 
 * **Cardinality:** Optional
 * **Content:** string
@@ -1104,14 +1104,14 @@ Information about how to communicate with a person or organization. CDIF only in
 |property|cardinality|content|
 |-|-|-|
 |`@type`|**Required**, Repeatable|string.uri; the list must include 'ContactPoint'|
-|`email`|Required if no url|string|
+|`schema:email`|Required if no url|string|
 
-### **@type**
+### @type
 
 * **Cardinality:** Required, Repeatable
 * **Content:** string.uri; the list must include 'ContactPoint'
 
-### **email**
+### schema:email
 
 * **Cardinality:** Required if no url
 * **Content:** string
@@ -1126,22 +1126,22 @@ For more granularity on how an agent contributed to a resource, use schema:Role.
 |property|cardinality|content|
 |-|-|-|
 |`@type`|**Required**, Repeatable|string.uri; the list must include 'Role'|
-|`roleName`|**Required**|string, [DefinedTerm](#defined-term)|
-|`contributor`|Choice-at least one of schema:contributor, schema:agent, schema:participant is required|[object reference](#object-reference), [Person](#person) or [Organization](#organization)|
+|`schema:roleName`|**Required**|string, [DefinedTerm](#defined-term)|
+|`schema:contributor`|Choice-at least one of schema:contributor, schema:agent, schema:participant is required|[object reference](#object-reference), [Person](#person) or [Organization](#organization)|
 
-### **@type**
+### @type
 
 * **Cardinality:** Required, Repeatable
 * **Content:** string.uri; the list must include 'Role'
 * **Description:** rdf:type
 
-### **roleName**
+### schema:roleName
 
 * **Cardinality:** Required
 * **Content:** string, [DefinedTerm](#defined-term)
 * **Description:** term that specifies the relationship between the contributor and the described resource.
 
-### **contributor**
+### schema:contributor
 
 * **Cardinality:** Choice-at least one of schema:contributor, schema:agent, schema:participant is required
 * **Content:** [object reference](#object-reference), [Person](#person) or [Organization](#organization)
@@ -1156,35 +1156,35 @@ A term from a controlled vocabulary, used for keywords, roles, service types and
 |property|cardinality|content|
 |-|-|-|
 |`@type`|**Required**, Repeatable|string.uri; the list must include 'DefinedTerm'|
-|`name`|Required if no identifier or termCode|string|
-|`identifier`|Required if no name or termCode|string.uri or [PropertyValue-(identifier)](#propertyvalue-identifier)|
-|`termCode`|Required if no name or identifier|string|
-|`inDefinedTermSet`|Optional|string or [object reference](#object-reference)|
+|`schema:name`|Required if no identifier or termCode|string|
+|`schema:identifier`|Required if no name or termCode|string.uri or [PropertyValue-(identifier)](#propertyvalue-identifier)|
+|`schema:termCode`|Required if no name or identifier|string|
+|`schema:inDefinedTermSet`|Optional|string or [object reference](#object-reference)|
 
-### **@type**
+### @type
 
 * **Cardinality:** Required, Repeatable
 * **Content:** string.uri; the list must include 'DefinedTerm'
 
-### **name**
+### schema:name
 
 * **Cardinality:** Required if no identifier or termCode
 * **Content:** string
 * **Description:** label for the term
 
-### **identifier**
+### schema:identifier
 
 * **Cardinality:** Required if no name or termCode
 * **Content:** string.uri or [PropertyValue-(identifier)](#propertyvalue-identifier)
 * **Description:** an identifier string or PropertyValue object specifying the identifier for a term
 
-### **termCode**
+### schema:termCode
 
 * **Cardinality:** Required if no name or identifier
 * **Content:** string
 * **Description:** A representative code for this keyword in the controlled vocabulary. Analogous to skos:Notation
 
-### **inDefinedTermSet**
+### schema:inDefinedTermSet
 
 * **Cardinality:** Optional
 * **Content:** string or [object reference](#object-reference)
@@ -1198,41 +1198,41 @@ Use to document the URL that is the target for invoking an action, or that is th
 
 |property|cardinality|content|
 |-|-|-|
-|`urlTemplate`|**Required**|string|
+|`schema:urlTemplate`|**Required**|string|
 |`@type`|Optional, Repeatable|string. Uri; the list must include "EntryPoint"|
-|`httpMethod`|Optional, Repeatable|string, one of GET, PUT, POST, PATCH, DELETE, COPY, HEAD, OPTIONS, PROPFIND|
-|`contentType`|Optional, Repeatable|string, MIME Type|
-|`description`|Optional|string|
-|`encodingFormat`|Optional|string, MIME Type|
-|`name`|Optional|string|
-|`url`|Optional (recommended)|string.url|
+|`schema:httpMethod`|Optional, Repeatable|string, one of GET, PUT, POST, PATCH, DELETE, COPY, HEAD, OPTIONS, PROPFIND|
+|`schema:contentType`|Optional, Repeatable|string, MIME Type|
+|`schema:description`|Optional|string|
+|`schema:encodingFormat`|Optional|string, MIME Type|
+|`schema:name`|Optional|string|
+|`schema:url`|Optional (recommended)|string.url|
 
-### **@type**
+### @type
 
 * **Cardinality:** Optional, Repeatable
 * **Content:** string. Uri; the list must include "EntryPoint"
 
 Properties for the target of an [Action](#action):
 
-### **urlTemplate**
+### schema:urlTemplate
 
 * **Cardinality:** Required
 * **Content:** string
 * **Description:** A templated URL; parameters are enclosed in curly braces ({..}) and must be documented in the query-input of the Action. The template should be consistent with URI Template (https://datatracker.ietf.org/doc/html/rfc6570).
 
-### **httpMethod**
+### schema:httpMethod
 
 * **Cardinality:** Optional, Repeatable
 * **Content:** string, one of GET, PUT, POST, PATCH, DELETE, COPY, HEAD, OPTIONS, PROPFIND
 * **Description:** HTTP method for the request; only applicable if the protocol is http or a protocol that tunnels on http.
 
-### **contentType**
+### schema:contentType
 
 * **Cardinality:** Optional, Repeatable
 * **Content:** string, MIME Type
 * **Description:** The supported content type(s) for responses from the service endpoint.
 
-### **description**
+### schema:description
 
 * **Cardinality:** Optional
 * **Content:** string
@@ -1240,19 +1240,19 @@ Properties for the target of an [Action](#action):
 
 Properties for the target of a [LinkRole](#linkrole):
 
-### **encodingFormat**
+### schema:encodingFormat
 
 * **Cardinality:** Optional
 * **Content:** string, MIME Type
 * **Description:** MIME type / media type identifier for the representation returned from the URL.
 
-### **name**
+### schema:name
 
 * **Cardinality:** Optional
 * **Content:** string
 * **Description:** Label for the resource located by the URL
 
-### **url**
+### schema:url
 
 * **Cardinality:** Optional (recommended)
 * **Content:** string.url
@@ -1267,42 +1267,42 @@ A link to a work at a URL, such as a license, a terms-of-service document or a m
 |property|cardinality|content|
 |-|-|-|
 |`@type`|**Required**, Repeatable|string.uri; the list must include 'CreativeWork'|
-|`url`|Required if \@type contains 'CreativeWork'|string:uri|
-|`name`|Optional|string|
-|`description`|Optional|string|
+|`schema:url`|Required if \@type contains 'CreativeWork'|string:uri|
+|`schema:name`|Optional|string|
+|`schema:description`|Optional|string|
 |`dcat:hadRole`|Optional|dcat:Role node, string, [object reference](#object-reference), [DefinedTerm](#defined-term) or skos:Concept|
 |`dcterms:relation`|Optional|[object reference](#object-reference) (recommended) or string.uri|
 
-### **@type**
+### @type
 
 * **Cardinality:** Required, Repeatable
 * **Content:** string.uri; the list must include 'CreativeWork'
 
-### **url**
+### schema:url
 
 * **Cardinality:** Required if \@type contains 'CreativeWork'
 * **Content:** string:uri
 * **Description:** URL for web location to GET the resource
 
-### **name**
+### schema:name
 
 * **Cardinality:** Optional
 * **Content:** string
 * **Description:** Label for the linked resource
 
-### **description**
+### schema:description
 
 * **Cardinality:** Optional
 * **Content:** string
 * **Description:** Text description of the linked resource.
 
-### **dcat:hadRole**
+### dcat:hadRole
 
 * **Cardinality:** Optional
 * **Content:** dcat:Role node, string, [object reference](#object-reference), [DefinedTerm](#defined-term) or skos:Concept
 * **Description:** Role of the related resource, for a link that expresses a typed relationship; a plain labeled link such as a license omits it.
 
-### **dcterms:relation**
+### dcterms:relation
 
 * **Cardinality:** Optional
 * **Content:** [object reference](#object-reference) (recommended) or string.uri
@@ -1317,21 +1317,21 @@ This is the type used for links that have an associated semantic conveyed by the
 |property|cardinality|content|
 |-|-|-|
 |`@type`|**Required**, Repeatable|string.uri; the list must include 'LinkRole'|
-|`linkRelationship`|**Required**|string or [DefinedTerm](#defined-term)|
-|`target`|Optional|[EntryPoint](#entrypoint)|
+|`schema:linkRelationship`|**Required**|string or [DefinedTerm](#defined-term)|
+|`schema:target`|Optional|[EntryPoint](#entrypoint)|
 
-### **@type**
+### @type
 
 * **Cardinality:** Required, Repeatable
 * **Content:** string.uri; the list must include 'LinkRole'
 
-### **linkRelationship**
+### schema:linkRelationship
 
 * **Cardinality:** Required
 * **Content:** string or [DefinedTerm](#defined-term)
 * **Description:** Term that specifies the relationship between the source and target of the link.
 
-### **target**
+### schema:target
 
 * **Cardinality:** Optional
 * **Content:** [EntryPoint](#entrypoint)
@@ -1346,28 +1346,28 @@ The structured form of an identifier, for identifiers that are not simple resolv
 |property|cardinality|content|
 |-|-|-|
 |`@type`|**Required**, Repeatable|string.uri; the list must include 'PropertyValue'|
-|`value`|Required if no url|string|
-|`url`|Required if no value|string.url|
-|`propertyID`|Optional|string or [object reference](#object-reference); URI-shaped values must be `{"@id": "..."}` (see [URI-shape values](#uri-shape-values-in-propertyid-and-additionaltype))|
+|`schema:value`|Required if no url|string|
+|`schema:url`|Required if no value|string.url|
+|`schema:propertyID`|Optional|string or [object reference](#object-reference); URI-shaped values must be `{"@id": "..."}` (see [URI-shape values](#uri-shape-values-in-propertyid-and-additionaltype))|
 
-### **@type**
+### @type
 
 * **Cardinality:** Required, Repeatable
 * **Content:** string.uri; the list must include 'PropertyValue'
 
-### **value**
+### schema:value
 
 * **Cardinality:** Required if no url
 * **Content:** string
 * **Description:** the identifier string. E.g. 10.5066/F7VX0DMQ
 
-### **url**
+### schema:url
 
 * **Cardinality:** Required if no value
 * **Content:** string.url
 * **Description:** web-resolveable string for the identifier; host name part is location of a resolver that will return some representation for the given identifier value. E.g. https://doi.org/10.5066/F7VX0DMQ
 
-### **propertyID**
+### schema:propertyID
 
 * **Cardinality:** Optional
 * **Content:** string or [object reference](#object-reference); URI-shaped values must be `{"@id": "..."}` (see [URI-shape values](#uri-shape-values-in-propertyid-and-additionaltype))
@@ -1385,18 +1385,18 @@ A checksum for a downloadable file. The value of a Data Download's `spdx:checksu
 |`spdx:algorithm`|**Required**|string|
 |`spdx:checksumValue`|**Required**|string|
 
-### **@type**
+### @type
 
 * **Cardinality:** Required, Repeatable
 * **Content:** string.uri; the list must include 'spdx:Checksum'
 
-### **spdx:algorithm**
+### spdx:algorithm
 
 * **Cardinality:** Required
 * **Content:** string
 * **Description:** Name or identifier for the algorithm used to calculate the checksum.
 
-### **spdx: checksumValue**
+### spdx: checksumValue
 
 * **Cardinality:** Required
 * **Content:** string
