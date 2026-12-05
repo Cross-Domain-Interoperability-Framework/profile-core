@@ -2,43 +2,46 @@
 
 2026-04-05
 
-This document includes all of the classes and properties for the CDIF Core profile implementation using the schema.org vocabulary. The Core profile provides the mandatory and optional base properties for any CDIF metadata record. The profile consists of 1) a set of classes and properties containing content that is required in every valid CDIF document instance; and 2) a set of classes and properties that are expected to be applicable to a wide variety of resources across knowledge domains. Although classes and properties in the second group are optional, this profile provides recommendations for implementation that will enable interoperability. As used here, classes are named objects with a set of named properties, each of which has an expected data type that specifies its value. Datatypes can be simple literals (number, string, boolean), references to objects that are not serialized inline, or instances of a class. Conformance to the profile entails populating all mandatory content, and using the recommended classes and properties for the optional content. The implementation target is an rdf serialization, which is an open world logical model; users are thus free to add additional properties that they find useful for dataset documentation in their community, but these can be ignored by other users without penalty.
+This document includes all of the classes and properties for the CDIF Core profile implementation using the schema.org vocabulary. The Core profile provides the mandatory and optional base properties for any CDIF metadata record. The profile consists of 1) a set of classes and properties containing content that is required in every valid CDIF document instance; and 2) a set of classes and properties that are expected to be applicable to a wide variety of resources across knowledge domains. Although classes and properties in the second group are optional, this profile provides recommendations for implementation that will enable interoperability. As used here, classes are named objects with a set of named properties, each of which has an expected data type that specifies its value. Datatypes can be simple literals (number, string, boolean), references to objects that are not serialised inline, or instances of a class. Conformance to the profile entails populating all mandatory content, and using the recommended classes and properties for the optional content. The implementation target is an rdf serialisation, which is an open world logical model; users are thus free to add additional properties that they find useful for dataset documentation in their community, but these can be ignored by other users without penalty.
 
-The JSON syntax is defined by the [ECMA JSON specification](https://www.ecma-international.org/publications-and-standards/standards/ecma-404/), and JSON-LD is specified in the [JSON-LD 1.1 recommendation](https://www.w3.org/TR/json-ld11/) from the World Wide Web Consortium (W3C). This serialization is designed for linked data applications that will translate the JSON into a set of {subject, predicate, object} triples that can be loaded into an RDF database for processing. The JSON-LD context binds JSON keys to URIs for more precise semantics, and the use of URIs to identify entities and property values in the metadata will maximize the linkage with resources on the wider web to build an ever-expanding global knowledge graph.
+The JSON syntax is defined by the [ECMA JSON specification](https://www.ecma-international.org/publications-and-standards/standards/ecma-404/), and JSON-LD is specified in the [JSON-LD 1.1 recommendation](https://www.w3.org/TR/json-ld11/) from the World Wide Web Consortium (W3C). This serialisation is designed for linked data applications that will translate the JSON into a set of {subject, predicate, object} triples that can be loaded into an RDF database for processing. The JSON-LD context binds JSON keys to URIs for more precise semantics, and the use of URIs to identify entities and property values in the metadata will maximise the linkage with resources on the wider web to build an ever-expanding global knowledge graph.
 
 # Table of contents
 
-- [Model](#model)
-- [Notes on schema.org implementation](#notes-on-schemaorg-implementation)
-  - [JSON-LD @type](#json-ld-type)
-  - [URI-shape values in `propertyID` and `additionalType`](#uri-shape-values-in-propertyid-and-additionaltype)
-  - [Repeating values](#repeating-values)
-  - [Namespace prefixes and JSON validation.](#namespace-prefixes-and-json-validation)
-  - [Use of dcat:CatalogRecord](#use-of-dcatcatalogrecord)
-  - [identifier and version identify different things](#identifier-and-version-identify-different-things)
-  - [Polymorphism of PropertyValue](#polymorphism-of-propertyvalue)
-- [Namespaces](#namespaces)
-- [Classes](#classes)
-  - [Base Class DataSet](#base-class-dataset)
-  - [dcat:CatalogRecord](#dcatcatalogrecord)
-  - [DataCatalog](#datacatalog)
-  - [Data Download](#data-download)
-  - [Web API](#web-api)
-  - [Action](#action)
-  - [PropertyValueSpecification](#propertyvaluespecification)
-  - [Organization](#organization)
-  - [Person](#person)
-  - [MonetaryGrant](#monetarygrant)
-- [Value types](#value-types)
-  - [Object reference](#object-reference)
-  - [ContactPoint](#contactpoint)
-  - [Contributor](#contributor)
-  - [Defined Term](#defined-term)
-  - [EntryPoint](#entrypoint)
-  - [Labeled Link](#labeled-link)
-  - [LinkRole](#linkrole)
-  - [PropertyValue-(identifier)](#propertyvalue-identifier)
-  - [spdx:Checksum](#spdxchecksum)
+* [Model](#model)
+* [Notes on schema.org implementation](#notes-on-schemaorg-implementation)
+
+  * [JSON-LD @type](#json-ld-type)
+  * [URI-shape values in `propertyID` and `additionalType`](#uri-shape-values-in-propertyid-and-additionaltype)
+  * [Repeating values](#repeating-values)
+  * [Namespace prefixes and JSON validation.](#namespace-prefixes-and-json-validation)
+  * [Use of dcat:CatalogRecord](#use-of-dcatcatalogrecord)
+  * [identifier and version identify different things](#identifier-and-version-identify-different-things)
+  * [Polymorphism of PropertyValue](#polymorphism-of-propertyvalue)
+* [Namespaces](#namespaces)
+* [Classes](#classes)
+
+  * [Base Class DataSet](#base-class-dataset)
+  * [dcat:CatalogRecord](#dcatcatalogrecord)
+  * [DataCatalog](#datacatalog)
+  * [Data Download](#data-download)
+  * [Web API](#web-api)
+  * [Action](#action)
+  * [PropertyValueSpecification](#propertyvaluespecification)
+  * [Organization](#organization)
+  * [Person](#person)
+  * [MonetaryGrant](#monetarygrant)
+* [Value types](#value-types)
+
+  * [Object reference](#object-reference)
+  * [ContactPoint](#contactpoint)
+  * [Contributor](#contributor)
+  * [Defined Term](#defined-term)
+  * [EntryPoint](#entrypoint)
+  * [Labeled Link](#labeled-link)
+  * [LinkRole](#linkrole)
+  * [PropertyValue-(identifier)](#propertyvalue-identifier)
+  * [spdx:Checksum](#spdxchecksum)
 
 # Model
 
@@ -50,13 +53,13 @@ The information model for the base core profile is defined in the [cdifBook](htt
 
 ## JSON-LD @type
 
-JSON-LD every graph node has a \@type property that specifies the rdf:type for the node. This type has implications for the properties expected to be found in the content of the node, and should convey the intention of the kind of thing the node is intended to represent. In the CDIF JSON-LD implementation, most of the \@types are taken from the schema.org vocabulary, but there are a few exceptions for content items that do not map to the schema.org vocabulary. The \@type is always serialized as an array [JSON list] to allow for extensions that add additional typing.
+JSON-LD every graph node has a @type property that specifies the rdf:type for the node. This type has implications for the properties expected to be found in the content of the node, and should convey the intention of the kind of thing the node is intended to represent. In the CDIF JSON-LD implementation, most of the @types are taken from the schema.org vocabulary, but there are a few exceptions for content items that do not map to the schema.org vocabulary. The @type is always serialised as an array \[JSON list] to allow for extensions that add additional typing.
 
 ## URI-shape values in `propertyID` and `additionalType`
 
 [^ Back to TOC](#table-of-contents)
 
-Building on the [object-reference](#object-reference) convention, CDIF profiles set a JSON-LD semantic-clarity rule for two schema.org properties whose values often name external concepts: `schema:propertyID` and `schema:additionalType`. If the value's lexical form matches a URI or CURIE (`scheme:localname`, e.g. `wd:Q3099911`, `dcat:CatalogRecord`, `https://orcid.org/0000-...`), it MUST be serialized as an IRI reference — `{"@id": "..."}` — not as a bare string literal. A URI-shape string serialized as a literal does not participate in RDF entailment as a resource reference, which defeats the interoperability the URI was intended to provide.
+Building on the [object-reference](#object-reference) convention, CDIF profiles set a JSON-LD semantic-clarity rule for two schema.org properties whose values often name external concepts: `schema:propertyID` and `schema:additionalType`. If the value's lexical form matches a URI or CURIE (`scheme:localname`, e.g. `wd:Q3099911`, `dcat:CatalogRecord`, `https://orcid.org/0000-...`), it MUST be serialised as an IRI reference — `{"@id": "..."}` — not as a bare string literal. A URI-shape string serialised as a literal does not participate in RDF entailment as a resource reference, which defeats the interoperability the URI was intended to provide.
 
 Free-label strings (`"temperature"`, `"MaterialSample"`) remain valid as string values. `schema:DefinedTerm` objects also satisfy the rule.
 
@@ -65,11 +68,11 @@ This profile's SHACL rules (`coreRules.shacl`) do not check this rule in general
 Correct:
 
 ```json
-"schema:additionalType": [
+"schema:additionalType": \[
     { "@id": "dcat:CatalogRecord" },
     "material-sample"
 ],
-"schema:propertyID": [
+"schema:propertyID": \[
     { "@id": "https://qudt.org/vocab/quantitykind/Temperature" }
 ]
 ```
@@ -77,8 +80,8 @@ Correct:
 Incorrect (of these, this profile's SHACL flags only the `"dcat:CatalogRecord"` string):
 
 ```json
-"schema:additionalType": ["dcat:CatalogRecord"],
-"schema:propertyID": ["https://qudt.org/vocab/quantitykind/Temperature"]
+"schema:additionalType": \["dcat:CatalogRecord"],
+"schema:propertyID": \["https://qudt.org/vocab/quantitykind/Temperature"]
 ```
 
 ## Repeating values
@@ -93,23 +96,23 @@ The self-contained [Codelist](https://github.com/Cross-Domain-Interoperability-F
 
 [^ Back to TOC](#table-of-contents)
 
-Namespace prefixes are explicitly used in the example documents so that the JSON schema can validate instance documents. JSON Schema validates the literal JSON structure -- property names, nesting, value types. Several features of JSON-LD can cause a semantically correct document to fail JSON Schema checks. The same property can appear as "schema:name", "name", or "http://schema.org/name" depending on the \@context. A JSON Schema that checks for "schema:name" will reject a document that uses "name", even though both mean the same thing. See [Validating CDIF Profile Metadata](https://github.com/Cross-Domain-Interoperability-Framework/validation/blob/main/docs/CDIF-profiles-metadata-validation.md) for a detailed discussion of validation processes for CDIF metadata, and the use of framing to validate JSON-LD instances using different [JSON-LD forms](https://www.w3.org/TR/json-ld11/#forms-of-json-ld) or custom context documents.
+Namespace prefixes are explicitly used in the example documents so that the JSON schema can validate instance documents. JSON Schema validates the literal JSON structure -- property names, nesting, value types. Several features of JSON-LD can cause a semantically correct document to fail JSON Schema checks. The same property can appear as "schema:name", "name", or "http://schema.org/name" depending on the @context. A JSON Schema that checks for "schema:name" will reject a document that uses "name", even though both mean the same thing. See [Validating CDIF Profile Metadata](https://github.com/Cross-Domain-Interoperability-Framework/validation/blob/main/docs/CDIF-profiles-metadata-validation.md) for a detailed discussion of validation processes for CDIF metadata, and the use of framing to validate JSON-LD instances using different [JSON-LD forms](https://www.w3.org/TR/json-ld11/#forms-of-json-ld) or custom context documents.
 
-The JSON Schema validates **one metadata record at a time**: the document root must be a single `schema:Dataset` node with the mandatory properties at the top level. A multi-record bundle packaged as `{ "@graph": [ ... ] }` -- the natural output of many harvesters and federated catalogs -- will fail JSON Schema validation immediately, because `@graph` is not in the schema's property list. This is purely a packaging mismatch: the bundled records may be perfectly valid individually, and SHACL (which operates on the RDF graph rather than the JSON tree) will still pass them. Before JSON-Schema validation, extract each `schema:Dataset` record from the graph using JSON-LD framing. The `FrameAndValidate.py` script and `cdifCore-frame.jsonld` frame in this repository do exactly this -- framing a document against the CDIF frame and extracting the dataset node out of `@graph` -- and can be run with `--validate` to frame and JSON-Schema-validate in one step.
+The JSON Schema validates **one metadata record at a time**: the document root must be a single `schema:Dataset` node with the mandatory properties at the top level. A multi-record bundle packaged as `{ "@graph": \[ ... ] }` -- the natural output of many harvesters and federated catalogues -- will fail JSON Schema validation immediately, because `@graph` is not in the schema's property list. This is purely a packaging mismatch: the bundled records may be perfectly valid individually, and SHACL (which operates on the RDF graph rather than the JSON tree) will still pass them. Before JSON-Schema validation, extract each `schema:Dataset` record from the graph using JSON-LD framing. The `FrameAndValidate.py` script and `cdifCore-frame.jsonld` frame in this repository do exactly this -- framing a document against the CDIF frame and extracting the dataset node out of `@graph` -- and can be run with `--validate` to frame and JSON-Schema-validate in one step.
 
 ## Use of dcat:CatalogRecord
 
 [^ Back to TOC](#table-of-contents)
 
-In a harvesting/federated catalog system some metadata about the metadata is useful to keep track of where metadata came from, what format/profile it uses (harvesters need this to process), and update dates. Unambiguous expression of this information requires making statements about a metadata record distinct from the thing in the world that the metadata describes. In an RDF framework, this requires a distinct identifier for the metadata record object that will serve as the subject for these triples.
+In a harvesting/federated catalogue system some metadata about the metadata is useful to keep track of where metadata came from, what format/profile it uses (harvesters need this to process), and update dates. Unambiguous expression of this information requires making statements about a metadata record distinct from the thing in the world that the metadata describes. In an RDF framework, this requires a distinct identifier for the metadata record object that will serve as the subject for these triples.
 
-In the RDF serialization, [Schema.org](http://schema.org/) metadata records are [JSON-LD node objects](https://www.w3.org/TR/json-ld/#node-objects), and include an "@id" keyword with a value that identifies the node, analogous to a primary key in a relational database. This identifier can be interpreted to represent a thing in the world that the metadata record (the 'node') is about, or to represent the metadata record (a JSON object) itself.
+In the RDF serialisation, [Schema.org](http://schema.org/) metadata records are [JSON-LD node objects](https://www.w3.org/TR/json-ld/#node-objects), and include an "@id" keyword with a value that identifies the node, analogous to a primary key in a relational database. This identifier can be interpreted to represent a thing in the world that the metadata record (the 'node') is about, or to represent the metadata record (a JSON object) itself.
 
-To avoid this ambiguity, CDIF adopts the convention that the [schema.org](http://schema.org/) identifier property is used to identify a thing in the world that is the subject of the JSON-LD node. The identified thing might be physical, imaginary, abstract, or a digital object. The JSON-LD \@id property identifies a node in a graph, which is an abstract object. As a URI the \@id URI is expected to dereference to produce a JSON-LD object containing the properties that are attached to the graph node.
+To avoid this ambiguity, CDIF adopts the convention that the [schema.org](http://schema.org/) identifier property is used to identify a thing in the world that is the subject of the JSON-LD node. The identified thing might be physical, imaginary, abstract, or a digital object. The JSON-LD @id property identifies a node in a graph, which is an abstract object. As a URI the @id URI is expected to dereference to produce a JSON-LD object containing the properties that are attached to the graph node.
 
-Given this convention, when the metadata record is processed, the processor should use the schema:identifier as subject of triples about the subject of the metadata record to avoid ambiguity. In addition, this convention would suggest that if a schema:identifier property is present, the \@id property should be interpreted to identify the JSON object that is the representation of the node in the knowledge graph. In practice JSON-LD processors use the \@id as the subject of triples generated from a JSON-LD object. A 'purist' approach would require a level of indirection to assert that the \@id is about the thing identified by the schema:identifier. JSON-LD processors don't do this, so standard practice is to make the \@id the identifier for the described resource, requiring understanding that it identifies two things—the rdf object at that graph node, and the thing in the world described by the content of that node. This has worked for the most part because metadata providers have been quite lax in providing information about the provenance of the metadata node, and in particular the conformance criteria that were followed in generating the content of that node.
+Given this convention, when the metadata record is processed, the processor should use the schema:identifier as subject of triples about the subject of the metadata record to avoid ambiguity. In addition, this convention would suggest that if a schema:identifier property is present, the @id property should be interpreted to identify the JSON object that is the representation of the node in the knowledge graph. In practice JSON-LD processors use the @id as the subject of triples generated from a JSON-LD object. A 'purist' approach would require a level of indirection to assert that the @id is about the thing identified by the schema:identifier. JSON-LD processors don't do this, so standard practice is to make the @id the identifier for the described resource, requiring understanding that it identifies two things—the rdf object at that graph node, and the thing in the world described by the content of that node. This has worked for the most part because metadata providers have been quite lax in providing information about the provenance of the metadata node, and in particular the conformance criteria that were followed in generating the content of that node.
 
-To address this issue, CDIF recommends that statements about the metadata record (the JSON object) as a distinct entity should be made using a separate identified node object. This node object is typed as a schema:Dataset, with additionalType [dcat:CatalogRecord](https://www.w3.org/TR/vocab-dcat-3/#Class:Catalog_Record) recognizing that the DCAT v3 specification uses that element to address this precise issue. This node MUST be embedded in the Dataset metadata using the subjectOf property, the approach used in the accompanying JSON schema and examples, and is linked back to the dataset object via the 'about' [object reference](#object-reference). A free standing catalog record node linked to the dataset only by 'about' is valid RDF, but fails the JSON Schema, which requires schema:subjectOf.
+To address this issue, CDIF recommends that statements about the metadata record (the JSON object) as a distinct entity should be made using a separate identified node object. This node object is typed as a schema:Dataset, with additionalType [dcat:CatalogRecord](https://www.w3.org/TR/vocab-dcat-3/#Class:Catalog_Record) recognising that the DCAT v3 specification uses that element to address this precise issue. This node MUST be embedded in the Dataset metadata using the subjectOf property, the approach used in the accompanying JSON schema and examples, and is linked back to the dataset object via the 'about' [object reference](#object-reference). A free standing catalogue record node linked to the dataset only by 'about' is valid RDF, but fails the JSON Schema, which requires schema:subjectOf.
 
 ```json
 {
@@ -121,21 +124,21 @@ To address this issue, CDIF recommends that statements about the metadata record
     "ex": "https://example.com/99152/"
   },
   "@id": "ex:URIforNode1",
-  "@type": ["schema:Dataset"],
+  "@type": \["schema:Dataset"],
   "schema:identifier": "ex:URIforDescribedResource",
   "schema:name": "unique title for the resource",
   "schema:description": "Description of the resource",
   "schema:dateModified": "2017-05-23",
-  "schema:license": ["https://creativecommons.org/licenses/by/4.0/"],
+  "schema:license": \["https://creativecommons.org/licenses/by/4.0/"],
   "schema:url": "https://example.com/99152/landing-page",
   "schema:subjectOf": {
     "@id": "ex:URIforNode2",
-    "@type": ["schema:Dataset"],
-    "schema:additionalType": [{ "@id": "dcat:CatalogRecord" }],
+    "@type": \["schema:Dataset"],
+    "schema:additionalType": \[{ "@id": "dcat:CatalogRecord" }],
     "schema:sdDatePublished": "2017-05-23",
     "schema:about": { "@id": "ex:URIforNode1" },
     "schema:description": "metadata about documentation for ex:URIforDescribedResource",
-    "dcterms:conformsTo": [{ "@id": "https://w3id.org/cdif/core/2.0" }]
+    "dcterms:conformsTo": \[{ "@id": "https://w3id.org/cdif/core/2.0" }]
   }
 }
 ```
@@ -154,8 +157,8 @@ To address this issue, CDIF recommends that statements about the metadata record
 
 Conflating the two costs one of them:
 
-- Record only the stable identifier, and the work is not reproducible: the content moved underneath the citation, and a later reader cannot recover what was actually used.
-- Record only the version, and the reference rots: it points at a superseded snapshot when the reader wanted the dataset.
+* Record only the stable identifier, and the work is not reproducible: the content moved underneath the citation, and a later reader cannot recover what was actually used.
+* Record only the version, and the reference rots: it points at a superseded snapshot when the reader wanted the dataset.
 
 So a record describing a specific revision should carry **both** — `schema:identifier` for the thing that persists, `schema:version` for the state in hand — and a consumer resolving one should not assume it has the other.
 
@@ -194,13 +197,13 @@ The following table compared the properties and requirements for this schema.org
 <tr>
 <td><strong>@type</strong></td>
 <td>Type declaration (must contain schema:PropertyValue)</td>
-<td><strong>1..*<br />
+<td><strong>1..\*<br />
 required</strong><br />
 contains: PropertyValue</td>
-<td><strong>1..*<br />
+<td><strong>1..\*<br />
 required</strong><br />
 contains: PropertyValue or PropertyValueSpecification</td>
-<td><strong>1..*<br />
+<td><strong>1..\*<br />
 required</strong><br />
 contains: PropertyValue</td>
 </tr>
@@ -235,7 +238,7 @@ string</td>
 <td><strong>schema:alternateName</strong></td>
 <td>Alternative names</td>
 <td>-</td>
-<td>0..*<br />
+<td>0..\*<br />
 array of strings</td>
 <td>-</td>
 </tr>
@@ -245,9 +248,9 @@ array of strings</td>
 <td>0..1<br />
 string | {@id}<br />
 (identifier scheme name; URI-shaped values must be {@id})</td>
-<td>0..*<br />
+<td>0..\*<br />
 array of: string | {@id} | DefinedTerm</td>
-<td><strong>1..*<br />
+<td><strong>1..\*<br />
 required</strong><br />
 array of: string | {@id} | DefinedTerm;<br />
 minItems: 1</td>
@@ -324,7 +327,7 @@ number</td>
 
 [^ Back to TOC](#table-of-contents)
 
--Namespace prefixes use in CDIF Core schema.org JSON-LD objects are specified by this JSON-LD context, which must be declared in every instance document. Note that the correct namespace URI for schema.org is ‘http’, not ‘https’. The https://schema.org/ uri identifies the schema.org context document, not the namespace. This example context includes all the namespaces used in any cdif profile:
+\-Namespace prefixes use in CDIF Core schema.org JSON-LD objects are specified by this JSON-LD context, which must be declared in every instance document. Note that the correct namespace URI for schema.org is ‘http’, not ‘https’. The https://schema.org/ uri identifies the schema.org context document, not the namespace. This example context includes all the namespaces used in any cdif profile:
 
 ```json
 "@context": {
@@ -350,12 +353,12 @@ The profile defines these classes. The Dataset is the document root; the others 
 |-|-|-|
 |[Base Class DataSet](#base-class-dataset)|`schema:Dataset`|The described resource. The document root.|
 |[dcat:CatalogRecord](#dcatcatalogrecord)|`schema:Dataset` (additionalType `dcat:CatalogRecord`)|The metadata record itself, as distinct from the resource it describes. The value of `subjectOf`.|
-|[DataCatalog](#datacatalog)|`schema:DataCatalog`|The catalog the metadata record comes from. The value of the catalog record's `includedInDataCatalog`.|
+|[DataCatalog](#datacatalog)|`schema:DataCatalog`|The catalogue the metadata record comes from. The value of the catalogue record's `includedInDataCatalog`.|
 |[Data Download](#data-download)|`schema:DataDownload`|File-based access to the resource. A value of `distribution`.|
 |[Web API](#web-api)|`schema:WebAPI`|Access to the resource through a web service. A value of `distribution`.|
 |[Action](#action)|`schema:Action` or a subtype|An operation offered by a Web API. A value of its `potentialAction`.|
 |[PropertyValueSpecification](#propertyvaluespecification)|`schema:PropertyValueSpecification`|A parameter in an Action's URL template. A value of `query-input`.|
-|[Organization](#organization)|`schema:Organization`|An organization acting as an agent: creator, contributor, publisher, provider, funder, maintainer, or a person's affiliation.|
+|[Organization](#organization)|`schema:Organization`|An organisation acting as an agent: creator, contributor, publisher, provider, funder, maintainer, or a person's affiliation.|
 |[Person](#person)|`schema:Person`|A person acting as an agent.|
 |[MonetaryGrant](#monetarygrant)|`schema:MonetaryGrant`|A source of funding for the described resource. A value of `funding`.|
 
@@ -375,7 +378,7 @@ This profile applies to description of resources that can be described using the
 |`schema:identifier`|**Required**|string.uri or [PropertyValue-(identifier)](#propertyvalue-identifier)|
 |`schema:dateModified`|**Required**|string, ISO 8601 format|
 |`schema:subjectOf`|**Required**|[Dataset/dcat:CatalogRecord](#dcatcatalogrecord)|
-|`schema:conditionsOfAccess`|Required if no license, Repeatable|string, [object reference](#object-reference), or [LabeledLink](#labeled-link)|
+|`schema:conditionsOfAccess`|Required if no licence, Repeatable|string, [object reference](#object-reference), or [LabeledLink](#labeled-link)|
 |`schema:license`|Required if no conditionsOfAccess, Repeatable|string, [object reference](#object-reference), or [LabeledLink](#labeled-link)|
 |`schema:url`|Required if no distribution|string.uri|
 |`schema:distribution`|Required if no url, Repeatable|[DataDownload](#data-download) or [WebAPI](#web-api)|
@@ -398,23 +401,23 @@ This profile applies to description of resources that can be described using the
 
 **Required Properties from cdif Core profile** <a id="required-properties-from-cdif-core-profile"></a>
 
-### \@id
+### @id
 
 * **Cardinality:** Required
 * **Content:** string
 * **Description:** This is an identifier for this node in an rdf graph. JSON-LD key is @id.
 
-### \@type
+### @type
 
 * **Cardinality:** Required, Repeatable
 * **Content:** string.uri; the list must include "Dataset"
-* **Description:** The type property specifies the rdf:type classification. For this implementation, the type is represented with the JSON-LD \@type property, and must include 'Dataset'. JSON-LD key is \@type. Type assertions here should be understood to imply the usage of properties associated with the identified type, whether from schema.org or other vocabularies that might define the type.
+* **Description:** The type property specifies the rdf:type classification. For this implementation, the type is represented with the JSON-LD @type property, and must include 'Dataset'. JSON-LD key is @type. Type assertions here should be understood to imply the usage of properties associated with the identified type, whether from schema.org or other vocabularies that might define the type.
 
 ### schema:name
 
 * **Cardinality:** Required
 * **Content:** string
-* **Description:** A descriptive name of a dataset (e.g., 'Snow depth in Northern Hemisphere'). The name should uniquely identify the described resource for human use, in the scope of the metadata catalog containing this metadata record. Schema.org property, in namespace 'http://schema.org/'.
+* **Description:** A descriptive name of a dataset (e.g., 'Snow depth in Northern Hemisphere'). The name should uniquely identify the described resource for human use, in the scope of the metadata catalogue containing this metadata record. Schema.org property, in namespace 'http://schema.org/'.
 
 ### schema:identifier
 
@@ -432,7 +435,7 @@ CHOICE at least one of two options:
 
 ### schema:conditionsOfAccess
 
-* **Cardinality:** Required if no license, Repeatable
+* **Cardinality:** Required if no licence, Repeatable
 * **Content:** string, [object reference](#object-reference), or [LabeledLink](#labeled-link)
 * **Description:** Text statement of conditions for use and access; if an online resource documents the restrictions or a URI is used to identify the conditions, recommend using the LabeledLink option, implemented as schema:CreativeWork, to provide a label (name) and an identifier (URI or URL).
 
@@ -440,7 +443,7 @@ CHOICE at least one of two options:
 
 * **Cardinality:** Required if no conditionsOfAccess, Repeatable
 * **Content:** string, [object reference](#object-reference), or [LabeledLink](#labeled-link)
-* **Description:** Legal statement of conditions for use and access; recommend using the [LabeledLink](#labeled-link) option, implemented by schema:CreativeWork to provide a label (name) for the license, and an identifier. Sources of license identifiers: https://opensource.org/licenses/, https://creativecommons.org/about/cclicenses/, https://spdx.org/licenses/, http://cor.esipfed.org/ont/earthcube/swl. If only a string is provided, it should be recognizable name for the license. If resolvable URI is available, use the object reference.
+* **Description:** Legal statement of conditions for use and access; recommend using the [LabeledLink](#labeled-link) option, implemented by schema:CreativeWork to provide a label (name) for the licence, and an identifier. Sources of licence identifiers: https://opensource.org/licenses/, https://creativecommons.org/about/cclicenses/, https://spdx.org/licenses/, http://cor.esipfed.org/ont/earthcube/swl. If only a string is provided, it should be recognisable name for the licence. If resolvable URI is available, use the object reference.
 
 CHOICE at least one of two options:
 
@@ -460,7 +463,7 @@ CHOICE at least one of two options:
 
 * **Cardinality:** Required
 * **Content:** [Dataset/dcat:CatalogRecord](#dcatcatalogrecord)
-* **Description:** This property contains information about the metadata record itself, as opposed to the resource the record describes. See Uses of dcat:CatalogRecord and https://github.com/Cross-Domain-Interoperability-Framework/Discovery/issues/13 for discussion on how to make assertion about the metadata record distinct from statements about the described resource. Use the dcat:CatalogRecord as additionalType to distinguish this schema:Dataset from the schema:Dataset about a described external resource. see <https://cross-domain-interoperability-framework.github.io/cdifbook/metadata/contentmodel.html#properties-for-metadata-management>. Introduction of this is novel for schema.org implementations.
+* **Description:** This property contains information about the metadata record itself, as opposed to the resource the record describes. See Uses of dcat:CatalogRecord and https://github.com/Cross-Domain-Interoperability-Framework/Discovery/issues/13 for discussion on how to make assertion about the metadata record distinct from statements about the described resource. Use the dcat:CatalogRecord as additionalType to distinguish this schema:Dataset from the schema:Dataset about a described external resource. see [https://cross-domain-interoperability-framework.github.io/cdifbook/metadata/contentmodel.html#properties-for-metadata-management](https://cross-domain-interoperability-framework.github.io/cdifbook/metadata/contentmodel.html#properties-for-metadata-management). Introduction of this is novel for schema.org implementations.
 
 **Optional Dataset properties** <a id="optional-dataset-properties"></a>
 
@@ -516,27 +519,27 @@ CHOICE at least one of two options:
 
 * **Cardinality:** Optional, Repeatable
 * **Content:** string, [object reference](#object-reference), [DefinedTerm](#defined-term) or skos:Concept
-* **Description:** Keywords are an array of strings, an array of schema:DefinedTerms, or some combination of these. If you have information about a controlled vocabulary from which keywords come from, use schema:DefinedTerm to descibe that keyword. This allowed variability complicates parsing the metadata record; recommend using DefinedTerm for all keywords if any of them are from a known vocabulary, otherwise an array of strings.
+* **Description:** Keywords are an array of strings, an array of schema:DefinedTerms, or some combination of these. If you have information about a controlled vocabulary from which keywords come from, use schema:DefinedTerm to describe that keyword. This allowed variability complicates parsing the metadata record; recommend using DefinedTerm for all keywords if any of them are from a known vocabulary, otherwise an array of strings.
 
 ### schema:creator
 
 * **Cardinality:** Optional, Repeatable
 * **Content:** List of [object reference](#object-reference), [Person](#person), or [Organization](#organization)
-* **Description:** Author or orginator of intellectual content of dataset. Use the JSON-LD @list construct to preserve author order. Use contributor with the Role property to specify other roles related to creation or stewardship of the resource.
+* **Description:** Author or originator of intellectual content of dataset. Use the JSON-LD @list construct to preserve author order. Use contributor with the Role property to specify other roles related to creation or stewardship of the resource.
 
 ### schema:contributor
 
 * **Cardinality:** Optional, Repeatable
 * **Content:** [object reference](#object-reference), [Person](#person), [Organization](#organization), or [Contributor](#contributor) (`schema:Role`)
-* **Description:** Other parties who played a role in production of dataset. When the contributor's role can be stated, use a [Contributor](#contributor) `schema:Role`: it names the role in `schema:roleName` and holds the person or organization in its own `schema:contributor`. Give a bare Person, Organization or object reference only when no role is known.
+* **Description:** Other parties who played a role in production of dataset. When the contributor's role can be stated, use a [Contributor](#contributor) `schema:Role`: it names the role in `schema:roleName` and holds the person or organisation in its own `schema:contributor`. Give a bare Person, Organization or object reference only when no role is known.
 
 ```json
-"schema:contributor": [
+"schema:contributor": \[
   {
-    "@type": ["schema:Role"],
+    "@type": \["schema:Role"],
     "schema:roleName": "data curator",
     "schema:contributor": {
-      "@type": ["schema:Person"],
+      "@type": \["schema:Person"],
       "schema:name": "Ana Example"
     }
   }
@@ -568,10 +571,10 @@ CHOICE at least one of two options:
 * **Description:** Brief information about instruments, software or experimental protocols used. In CDIF Core each item is a minimal `prov:Activity`: its `@type` must include `prov:Activity`, and the only other property Core describes is `prov:used`, whose values are strings (an IRI or a free-text name) or object references. A fuller description of the activity, with agents, instruments, methods, times and chaining, is defined in the [CDIF Provenance profile](https://github.com/Cross-Domain-Interoperability-Framework/profile-provenance-draft/blob/main/CDIFProvenanceImplementationGuide.md#provwasgeneratedby).
 
 ```json
-"prov:wasGeneratedBy": [
+"prov:wasGeneratedBy": \[
   {
-    "@type": ["prov:Activity"],
-    "prov:used": [
+    "@type": \["prov:Activity"],
+    "prov:used": \[
       "Malvern Mastersizer 3000 laser diffraction analyser",
       {"@id": "https://example.org/protocols/grain-size-v2"}
     ]
@@ -642,7 +645,7 @@ This is the class used to provide information about the metadata record itself.
 
 * **Cardinality:** Optional
 * **Content:** [Person](#person) or [Organization](#organization)
-* **Description:** Identification of the agent that maintains the metadata, with contact information. Should include person name and affiliation, or position name and affiliation, or just organization name. e-mail address is preferred contact information.
+* **Description:** Identification of the agent that maintains the metadata, with contact information. Should include person name and affiliation, or position name and affiliation, or just organisation name. e-mail address is preferred contact information.
 
 ### schema:sdDatePublished
 
@@ -685,7 +688,7 @@ An accessible collection of data. The data might be metadata (about other resour
 
 * **Cardinality:** Optional
 * **Content:** string
-* **Description:** Label for the data catalog.
+* **Description:** Label for the data catalogue.
 
 ### schema:url
 
@@ -697,13 +700,13 @@ An accessible collection of data. The data might be metadata (about other resour
 
 * **Cardinality:** Optional
 * **Content:** string.uri or [PropertyValue-(identifier)](#propertyvalue-identifier)
-* **Description:** Identifier for the data catalog.
+* **Description:** Identifier for the data catalogue.
 
 ## Data Download
 
 [^ Back to TOC](#table-of-contents)
 
-file-based access to a resource via URL; the DataDownload object provides a link to get the resource content, along with information about the serialization format and conventions used.
+file-based access to a resource via URL; the DataDownload object provides a link to get the resource content, along with information about the serialisation format and conventions used.
 
 |property|cardinality|content|
 |-|-|-|
@@ -776,7 +779,7 @@ file-based access to a resource via URL; the DataDownload object provides a link
 
 * **Cardinality:** Optional, Repeatable
 * **Content:** [object reference](#object-reference), [Person](#person), or [Organization](#organization)
-* **Description:** The agent responsible for acces to the described resource. Use contact for this agent to report access problems.
+* **Description:** The agent responsible for access to the described resource. Use contact for this agent to report access problems.
 
 ## Web API
 
@@ -859,13 +862,13 @@ An operation offered by a [Web API](#web-api), given as a value of its `potentia
 
 * **Cardinality:** Optional
 * **Content:** [DataDownload](#data-download)
-* **Description:** specifies the serialization scheme (encoding format, information model) for the expected representation of the API response. The result describes the *bytes* the service produces; the WebAPI distribution itself describes the *service*. At the Data Description level, when the result is additionally typed `cdi:PhysicalDataSet`, it may carry the physical-realization properties.
+* **Description:** specifies the serialisation scheme (encoding format, information model) for the expected representation of the API response. The result describes the *bytes* the service produces; the WebAPI distribution itself describes the *service*. At the Data Description level, when the result is additionally typed `cdi:PhysicalDataSet`, it may carry the physical-realisation properties.
 
 ### schema:object
 
 * **Cardinality:** Optional
 * **Content:** Thing
-* **Description:** Specifies the resource that is the object (input) of the action. The value is an open ended class (Thing can be anything…) for general description of Actions. When schema:Action (or a subclass) is used to descibe operations for a WebAPI distribution (the normal CDIF usage), the object is implicitly the resource that is the subject of the containing metadata record, so this property would be superfluous.
+* **Description:** Specifies the resource that is the object (input) of the action. The value is an open ended class (Thing can be anything…) for general description of Actions. When schema:Action (or a subclass) is used to describe operations for a WebAPI distribution (the normal CDIF usage), the object is implicitly the resource that is the subject of the containing metadata record, so this property would be superfluous.
 
 ### query-input
 
@@ -920,7 +923,7 @@ Description of the kind of value expected for a parameter value.
 
 [^ Back to TOC](#table-of-contents)
 
-An organization acting as an agent for the described resource, or as a person's affiliation.
+An organisation acting as an agent for the described resource, or as a person's affiliation.
 
 |property|cardinality|content|
 |-|-|-|
@@ -955,31 +958,31 @@ An organization acting as an agent for the described resource, or as a person's 
 
 * **Cardinality:** Required if no name
 * **Content:** string.uri or [PropertyValue-(identifier)](#propertyvalue-identifier)
-* **Description:** identifier for organization
+* **Description:** identifier for organisation
 
 ### schema:additionalType
 
 * **Cardinality:** Optional, Repeatable
 * **Content:** string, [object reference](#object-reference), [DefinedTerm](#defined-term) or skos:Concept; URI-shaped values must be `{"@id": "..."}` (see [URI-shape values](#uri-shape-values-in-propertyid-and-additionaltype))
-* **Description:** other type names or identifiers to classify an organization in more detail
+* **Description:** other type names or identifiers to classify an organisation in more detail
 
 ### schema:alternateName
 
 * **Cardinality:** Optional
 * **Content:** string
-* **Description:** other labels by which the organization might be known
+* **Description:** other labels by which the organisation might be known
 
 ### schema:description
 
 * **Cardinality:** Optional
 * **Content:** string
-* **Description:** Free text description providing additional information about an organization
+* **Description:** Free text description providing additional information about an organisation
 
 ### schema:sameAs
 
 * **Cardinality:** Optional, Repeatable
 * **Content:** string, [object reference](#object-reference)
-* **Description:** other identifiers for the organization
+* **Description:** other identifiers for the organisation
 
 ## Person
 
@@ -1062,7 +1065,7 @@ A source of funding or other material support for the described resource, given 
 |property|cardinality|content|
 |-|-|-|
 |`schema:identifier`|Required if no name or funder|string.uri or [PropertyValue-(identifier)](#propertyvalue-identifier)|
-|`schema:name`|Required if no identifer or funder|string|
+|`schema:name`|Required if no identifier or funder|string|
 |`schema:funder`|Required if no identifier or name|[object reference](#object-reference), [Person](#person), or [Organization](#organization)|
 |`@type`|Optional, Repeatable|string.uri; the list must include 'MonetaryGrant'|
 |`schema:description`|Optional|string|
@@ -1082,7 +1085,7 @@ CHOICE (at least one of identifier, name, or funder
 
 ### schema:name
 
-* **Cardinality:** Required if no identifer or funder
+* **Cardinality:** Required if no identifier or funder
 * **Content:** string
 * **Description:** title of the grant
 
@@ -1090,7 +1093,7 @@ CHOICE (at least one of identifier, name, or funder
 
 * **Cardinality:** Required if no identifier or name
 * **Content:** [object reference](#object-reference), [Person](#person), or [Organization](#organization)
-* **Description:** the person or organization that sponsors or grants the acknowledged funding.
+* **Description:** the person or organisation that sponsors or grants the acknowledged funding.
 
 ### schema:description
 
@@ -1112,19 +1115,19 @@ Structures used as property values, which are not classes in their own right.
 
 Linked data is implemented in rdf using URIs to reference objects that might be located in other parts of a graph, or remotely and accessed online. In the JSON-LD implementation, simply using a URI string as the value of a property does not create such a link—the value is simply a string, not the object reference by the URI. An "object ref" is always a string containing the id of the referenced object. Thus
 
-*"schema:funder": "<https://ror.org/021nxhr62>"*
+*"schema:funder": "*[*https://ror.org/021nxhr62*](https://ror.org/021nxhr62)*"*
 
 Does not create a link. Object references are implemented in JSON-LD as object that have a single node identifier as it property.
 
 *"schema:funder": { "@id": "https://ror.org/021nxhr62" }*
 
-Is the correct syntax to implemenat an object reference. Throughout this document, if 'object reference' is included as a value type for a property, be aware that instance documents might simply have this kind of object as the property value.
+Is the correct syntax to implement an object reference. Throughout this document, if 'object reference' is included as a value type for a property, be aware that instance documents might simply have this kind of object as the property value.
 
 ## ContactPoint
 
 [^ Back to TOC](#table-of-contents)
 
-Information about how to communicate with a person or organization. CDIF only includes e-mail in its schema.
+Information about how to communicate with a person or organisation. CDIF only includes e-mail in its schema.
 
 |property|cardinality|content|
 |-|-|-|
@@ -1170,7 +1173,7 @@ For more granularity on how an agent contributed to a resource, use schema:Role.
 
 * **Cardinality:** Choice-at least one of schema:contributor, schema:agent, schema:participant is required
 * **Content:** [object reference](#object-reference), [Person](#person) or [Organization](#organization)
-* **Description:** a person or organization that has contributed in some way to the creation, publication or maintenance of the described resource; optionally with an assigned role.
+* **Description:** a person or organisation that has contributed in some way to the creation, publication or maintenance of the described resource; optionally with an assigned role.
 
 ## Defined Term
 
@@ -1287,12 +1290,12 @@ Properties for the target of a [LinkRole](#linkrole):
 
 [^ Back to TOC](#table-of-contents)
 
-A link to a work at a URL, such as a license, a terms-of-service document or a manual, implemented as `schema:CreativeWork` with a label.
+A link to a work at a URL, such as a licence, a terms-of-service document or a manual, implemented as `schema:CreativeWork` with a label.
 
 |property|cardinality|content|
 |-|-|-|
 |`@type`|**Required**, Repeatable|string.uri; the list must include 'CreativeWork'|
-|`schema:url`|Required if \@type contains 'CreativeWork'|string:uri|
+|`schema:url`|Required if @type contains 'CreativeWork'|string:uri|
 |`schema:name`|Optional|string|
 |`schema:description`|Optional|string|
 |`dcat:hadRole`|Optional|dcat:Role node, string, [object reference](#object-reference), [DefinedTerm](#defined-term) or skos:Concept|
@@ -1305,7 +1308,7 @@ A link to a work at a URL, such as a license, a terms-of-service document or a m
 
 ### schema:url
 
-* **Cardinality:** Required if \@type contains 'CreativeWork'
+* **Cardinality:** Required if @type contains 'CreativeWork'
 * **Content:** string:uri
 * **Description:** URL for web location to GET the resource
 
@@ -1325,7 +1328,7 @@ A link to a work at a URL, such as a license, a terms-of-service document or a m
 
 * **Cardinality:** Optional
 * **Content:** dcat:Role node, string, [object reference](#object-reference), [DefinedTerm](#defined-term) or skos:Concept
-* **Description:** Role of the related resource, for a link that expresses a typed relationship; a plain labeled link such as a license omits it.
+* **Description:** Role of the related resource, for a link that expresses a typed relationship; a plain labelled link such as a licence omits it.
 
 ### dcterms:relation
 
@@ -1390,7 +1393,7 @@ The structured form of an identifier, for identifiers that are not simple resolv
 
 * **Cardinality:** Required if no value
 * **Content:** string.url
-* **Description:** web-resolveable string for the identifier; host name part is location of a resolver that will return some representation for the given identifier value. E.g. https://doi.org/10.5066/F7VX0DMQ
+* **Description:** web-resolvable string for the identifier; host name part is location of a resolver that will return some representation for the given identifier value. E.g. https://doi.org/10.5066/F7VX0DMQ
 
 ### schema:propertyID
 
@@ -1426,3 +1429,4 @@ A checksum for a downloadable file. The value of a Data Download's `spdx:checksu
 * **Cardinality:** Required
 * **Content:** string
 * **Description:** the checksum string.
+
