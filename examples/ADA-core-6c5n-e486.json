@@ -3,7 +3,8 @@
     "schema": "http://schema.org/",
     "dcterms": "http://purl.org/dc/terms/",
     "dcat": "http://www.w3.org/ns/dcat#",
-    "prov": "http://www.w3.org/ns/prov#"
+    "prov": "http://www.w3.org/ns/prov#",
+    "spdx": "http://spdx.org/rdf/terms#"
   },
   "@id": "ada:record_4",
   "@type": [
@@ -112,6 +113,9 @@
           "schema:name": "20231005_EA-IRMS_CIS_multiSample_1_EAIRMSCollection_1.yaml",
           "schema:description": "metadata file for ",
           "spdx:checksum": {
+            "@type": [
+              "spdx:Checksum"
+            ],
             "spdx:algorithm": "SHA-256",
             "spdx:checksumValue": "80be6167ac71aff8320ae9a6b79ff333920d187b4be757ef63cdbdcb5eb21798"
           },
@@ -141,6 +145,9 @@
           "schema:name": "20231005_EA-IRMS_CIS_multiSample_1_EAIRMSCollection_1.zip",
           "schema:description": "default description",
           "spdx:checksum": {
+            "@type": [
+              "spdx:Checksum"
+            ],
             "spdx:algorithm": "SHA-256",
             "spdx:checksumValue": "1b5a48925d9a82660ff16bfbebc681b74125dac2cfca7094e717083de0050ad8"
           },
@@ -165,6 +172,9 @@
           "schema:name": "20231005_EA-IRMS_CIS_multiSample_1_methodDescription_1.txt",
           "schema:description": "default description",
           "spdx:checksum": {
+            "@type": [
+              "spdx:Checksum"
+            ],
             "spdx:algorithm": "SHA-256",
             "spdx:checksumValue": "fe485ae907b9f7f751e86ce12887c03e1a192177ee74c85bd00d25d7b40e6021"
           },
@@ -189,6 +199,9 @@
           "schema:name": "20231005_EA-IRMS_CIS_multiSample_1_methodDescription_1.yaml",
           "schema:description": "metadata file for ",
           "spdx:checksum": {
+            "@type": [
+              "spdx:Checksum"
+            ],
             "spdx:algorithm": "SHA-256",
             "spdx:checksumValue": "ea4cbab94d3fd6a99f761db29ced1b4501fc8e380248e8eda836c9522746aa6d"
           },

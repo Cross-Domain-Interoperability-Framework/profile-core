@@ -3,7 +3,8 @@
     "schema": "http://schema.org/",
     "dcterms": "http://purl.org/dc/terms/",
     "dcat": "http://www.w3.org/ns/dcat#",
-    "prov": "http://www.w3.org/ns/prov#"
+    "prov": "http://www.w3.org/ns/prov#",
+    "spdx": "http://spdx.org/rdf/terms#"
   },
   "@id": "ada:record_2235",
   "@type": [
@@ -138,6 +139,9 @@
           "schema:name": "20250124_ARGT_CUWA_OREX-803393-0_1_ARGTDocument_1.pdf",
           "schema:description": "default description",
           "spdx:checksum": {
+            "@type": [
+              "spdx:Checksum"
+            ],
             "spdx:algorithm": "SHA-256",
             "spdx:checksumValue": "a7668b969f609ca9af86dbb933babc66478af99b164067d7c50a8bb396a6f6c5"
           },
@@ -162,6 +166,9 @@
           "schema:name": "20250124_ARGT_CUWA_OREX-803393-0_1_ARGTDocument_1.yaml",
           "schema:description": "metadata file for ",
           "spdx:checksum": {
+            "@type": [
+              "spdx:Checksum"
+            ],
             "spdx:algorithm": "SHA-256",
             "spdx:checksumValue": "e13aecff7a8d6e99a399f13721353c1e441ccfabba40e5a11180c5c0d2c1e055"
           },

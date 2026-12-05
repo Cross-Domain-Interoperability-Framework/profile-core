@@ -3,7 +3,8 @@
     "schema": "http://schema.org/",
     "dcterms": "http://purl.org/dc/terms/",
     "dcat": "http://www.w3.org/ns/dcat#",
-    "prov": "http://www.w3.org/ns/prov#"
+    "prov": "http://www.w3.org/ns/prov#",
+    "spdx": "http://spdx.org/rdf/terms#"
   },
   "@id": "ada:record_2463",
   "@type": [
@@ -121,6 +122,9 @@
           "schema:name": "20240220_TEM_JSC-ARES_OREX-501017-101_1_STEMEDSTabular_1.xlsx",
           "schema:description": "default description",
           "spdx:checksum": {
+            "@type": [
+              "spdx:Checksum"
+            ],
             "spdx:algorithm": "SHA-256",
             "spdx:checksumValue": "c9c95521d12b338e606564f941bc98d4815e54dfd97aa5fa53ccae7f8068ecc9"
           },
@@ -145,6 +149,9 @@
           "schema:name": "20240220_TEM_JSC-ARES_OREX-501017-101_1_STEMEDSTabular_1.yaml",
           "schema:description": "metadata file for ",
           "spdx:checksum": {
+            "@type": [
+              "spdx:Checksum"
+            ],
             "spdx:algorithm": "SHA-256",
             "spdx:checksumValue": "5a0667771ba20460a4d6167ac965bf4f628ca9e4aca6f46c2fcc1eff9152c445"
           },
@@ -173,6 +180,9 @@
           "schema:name": "20240220_TEM_JSC-ARES_OREX-501017-101_1_other_1.xlsx",
           "schema:description": "default description",
           "spdx:checksum": {
+            "@type": [
+              "spdx:Checksum"
+            ],
             "spdx:algorithm": "SHA-256",
             "spdx:checksumValue": "e02c1e702fba38f2e7e9f6ce833045c6fd3c2f28eec7e7624bf549259be1c96e"
           },
@@ -197,6 +207,9 @@
           "schema:name": "20240220_TEM_JSC-ARES_OREX-501017-101_1_other_1.yaml",
           "schema:description": "metadata file for ",
           "spdx:checksum": {
+            "@type": [
+              "spdx:Checksum"
+            ],
             "spdx:algorithm": "SHA-256",
             "spdx:checksumValue": "bb18fd7113aed211c4fb8b1d7a75ba6b272b253a121927201a350385db8258de"
           },

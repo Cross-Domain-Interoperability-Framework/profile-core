@@ -3,7 +3,8 @@
     "schema": "http://schema.org/",
     "dcterms": "http://purl.org/dc/terms/",
     "dcat": "http://www.w3.org/ns/dcat#",
-    "prov": "http://www.w3.org/ns/prov#"
+    "prov": "http://www.w3.org/ns/prov#",
+    "spdx": "http://spdx.org/rdf/terms#"
   },
   "@id": "ada:record_2718",
   "@type": [
@@ -121,6 +122,9 @@
           "schema:name": "20250213_SEM_NMNH_OREX-803089-100_1_SEMImageCollection_596.yaml",
           "schema:description": "metadata file for ",
           "spdx:checksum": {
+            "@type": [
+              "spdx:Checksum"
+            ],
             "spdx:algorithm": "SHA-256",
             "spdx:checksumValue": "67e8c7a37949125cb7c562061715dfa1023c550df28e02d20d7c1b24145ffd98"
           },
@@ -150,6 +154,9 @@
           "schema:name": "20250213_SEM_NMNH_OREX-803089-100_1_SEMImageCollection_596.zip",
           "schema:description": "default description",
           "spdx:checksum": {
+            "@type": [
+              "spdx:Checksum"
+            ],
             "spdx:algorithm": "SHA-256",
             "spdx:checksumValue": "c8923f6379f3bad57fbdf5d3a3044b11843974a89e1568860b00da7929629f3e"
           },

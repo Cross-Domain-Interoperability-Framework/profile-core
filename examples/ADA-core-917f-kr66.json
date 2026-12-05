@@ -3,7 +3,8 @@
     "schema": "http://schema.org/",
     "dcterms": "http://purl.org/dc/terms/",
     "dcat": "http://www.w3.org/ns/dcat#",
-    "prov": "http://www.w3.org/ns/prov#"
+    "prov": "http://www.w3.org/ns/prov#",
+    "spdx": "http://spdx.org/rdf/terms#"
   },
   "@id": "ada:record_459",
   "@type": [
@@ -130,6 +131,9 @@
           "schema:name": "20231024_QRIS_JSC-ARES_OREX-800010-0_1_QRISCalibratedCollection_1.yaml",
           "schema:description": "metadata file for ",
           "spdx:checksum": {
+            "@type": [
+              "spdx:Checksum"
+            ],
             "spdx:algorithm": "SHA-256",
             "spdx:checksumValue": "0c02bf33f61659313d3d5e1781ca8ae0cb542338e9a51d06cb2c91c416f10b1b"
           },
@@ -159,6 +163,9 @@
           "schema:name": "20231024_QRIS_JSC-ARES_OREX-800010-0_1_QRISCalibratedCollection_1.zip",
           "schema:description": "default description",
           "spdx:checksum": {
+            "@type": [
+              "spdx:Checksum"
+            ],
             "spdx:algorithm": "SHA-256",
             "spdx:checksumValue": "4fcce7c721915821df097715b722ddcab0e26c14d21ce3d3eb7706e11144948e"
           },

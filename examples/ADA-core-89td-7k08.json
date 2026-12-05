@@ -3,7 +3,8 @@
     "schema": "http://schema.org/",
     "dcterms": "http://purl.org/dc/terms/",
     "dcat": "http://www.w3.org/ns/dcat#",
-    "prov": "http://www.w3.org/ns/prov#"
+    "prov": "http://www.w3.org/ns/prov#",
+    "spdx": "http://spdx.org/rdf/terms#"
   },
   "@id": "ada:record_484",
   "@type": [
@@ -121,6 +122,9 @@
           "schema:name": "20240216_NanoIR_CSUSM_OREX-803030-0_1_NanoIRBackground_1.yaml",
           "schema:description": "metadata file for ",
           "spdx:checksum": {
+            "@type": [
+              "spdx:Checksum"
+            ],
             "spdx:algorithm": "SHA-256",
             "spdx:checksumValue": "ed7f203b7f22f04b78c2423fc00fcb91ab278e1f9af0cef3506ca0815033cef4"
           },
@@ -150,6 +154,9 @@
           "schema:name": "20240216_NanoIR_CSUSM_OREX-803030-0_1_NanoIRBackground_1.zip",
           "schema:description": "default description",
           "spdx:checksum": {
+            "@type": [
+              "spdx:Checksum"
+            ],
             "spdx:algorithm": "SHA-256",
             "spdx:checksumValue": "f99d3cab1a6b1adbad0b9e074f46ea831b0e58a69fb0ad6ac0d3204e7e26c446"
           },

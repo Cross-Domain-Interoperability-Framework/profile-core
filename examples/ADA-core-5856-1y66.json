@@ -3,7 +3,8 @@
     "schema": "http://schema.org/",
     "dcterms": "http://purl.org/dc/terms/",
     "dcat": "http://www.w3.org/ns/dcat#",
-    "prov": "http://www.w3.org/ns/prov#"
+    "prov": "http://www.w3.org/ns/prov#",
+    "spdx": "http://spdx.org/rdf/terms#"
   },
   "@id": "ada:record_2694",
   "@type": [
@@ -112,6 +113,9 @@
           "schema:name": "20240522_TEM_UAZ_OREX-501044-104_1_STEMImage_925.tif",
           "schema:description": "default description",
           "spdx:checksum": {
+            "@type": [
+              "spdx:Checksum"
+            ],
             "spdx:algorithm": "SHA-256",
             "spdx:checksumValue": "d75df16569cfabc967a65c5eacf373b43e1efd5fcbac48577cd355c7b618f227"
           },
@@ -136,6 +140,9 @@
           "schema:name": "20240522_TEM_UAZ_OREX-501044-104_1_STEMImage_925.yaml",
           "schema:description": "metadata file for ",
           "spdx:checksum": {
+            "@type": [
+              "spdx:Checksum"
+            ],
             "spdx:algorithm": "SHA-256",
             "spdx:checksumValue": "7f7ec601b9777efd859baf974d6e68026e50aa9d9f535f413db7b7858f4cfa3d"
           },
@@ -164,6 +171,9 @@
           "schema:name": "20240522_TEM_UAZ_OREX-501044-104_1_instrumentMetadata_2430.txt",
           "schema:description": "default description",
           "spdx:checksum": {
+            "@type": [
+              "spdx:Checksum"
+            ],
             "spdx:algorithm": "SHA-256",
             "spdx:checksumValue": "f92b99f401d4b762d47b35e67ac623c0ea81f47d8a748711456bdfb9251965cb"
           },
@@ -188,6 +198,9 @@
           "schema:name": "20240522_TEM_UAZ_OREX-501044-104_1_instrumentMetadata_2430.yaml",
           "schema:description": "metadata file for ",
           "spdx:checksum": {
+            "@type": [
+              "spdx:Checksum"
+            ],
             "spdx:algorithm": "SHA-256",
             "spdx:checksumValue": "d45462a74ef1fafc30e10fc56738815af284a03bb9cff4b915b80fe82b2fc6bb"
           },
