@@ -109,6 +109,33 @@ cdifd:CDIFCollectionDownloadHasPartShape a sh:NodeShape ;
             }
         """ ] .
 
+cdifd:CDIFCollectionMemberShape a sh:NodeShape ;
+    sh:message "A Dataset that is part of a collection must have an @id that is a URI (IRI)" ;
+    sh:nodeKind sh:IRI ;
+    sh:property cdifd:accessProperty,
+        cdifd:creatorListMemberProperty,
+        cdifd:creatorProperty,
+        cdifd:creatorValueProperty,
+        cdifd:descriptionProperty,
+        cdifd:keywordsProperty,
+        cdifd:nameProperty,
+        cdifd:resourceIdentifierProperty,
+        cdifd:rightsProperty ;
+    sh:target [ a sh:SPARQLTarget ;
+            sh:select """
+        PREFIX schema: <http://schema.org/>
+        PREFIX dcat: <http://www.w3.org/ns/dcat#>
+        SELECT DISTINCT ?this
+        WHERE {
+          ?this a schema:Dataset .
+          MINUS { ?this schema:additionalType dcat:CatalogRecord . }
+          ?coll schema:hasPart ?this .
+          { ?coll a schema:Dataset } UNION { ?coll a schema:Collection }
+          FILTER NOT EXISTS { ?coll a schema:DataDownload }
+          FILTER( EXISTS { ?coll schema:subjectOf ?collRecord } || NOT EXISTS { ?this schema:subjectOf ?ownRecord } )
+        }
+      """ ] .
+
 cdifd:CDIFContactPointShape a sh:NodeShape ;
     sh:message "a contact point should give an e-mail address or a contact web page (schema:url); an e-mail address is strongly recommended" ;
     sh:or ( [ sh:property [ sh:minCount 1 ;
@@ -207,16 +234,18 @@ cdifd:CDIFDatasetMandatoryShape a sh:NodeShape ;
               # individually accessible". The only way to satisfy it was to
               # invent metadata for a file nobody can fetch.
               #
-              # Scoped to parts of a DISTRIBUTION rather than to every object
-              # of schema:hasPart, deliberately: hasPart carries several
-              # different meanings in CDIF, and a member dataset of a
-              # collection IS an independently documented resource that should
-              # still be held to these requirements. Only a component of a
-              # packaged download is not. Same discipline as the exclusions
-              # above -- the documented resource is never reached this way.
+              # Member datasets of a collection are a separate case, below.
               FILTER NOT EXISTS {
                 ?dsd schema:distribution ?dist .
                 ?dist schema:hasPart ?this .
+              }
+              # Not a member dataset of a collection: cdifCore's CDIFCollectionMemberShape
+              # states what a member needs.
+              FILTER NOT EXISTS {
+                ?coll schema:hasPart ?this .
+                { ?coll a schema:Dataset } UNION { ?coll a schema:Collection }
+                FILTER NOT EXISTS { ?coll a schema:DataDownload }
+                FILTER( EXISTS { ?coll schema:subjectOf ?collRecord } || NOT EXISTS { ?this schema:subjectOf ?ownRecord } )
               }
             }
           """ ] .
@@ -683,11 +712,6 @@ cdifd:webAPINode a sh:NodeShape ;
             sh:severity sh:Info ] ;
     sh:targetClass schema:WebAPI .
 
-cdifd:accessProperty a sh:PropertyShape ;
-    sh:message "At least one of schema:url (landing page) or schema:distribution (download/API) must be provided for resource access" ;
-    sh:minCount 1 ;
-    sh:path [ sh:alternativePath ( schema:url schema:distribution ) ] .
-
 cdifd:affiliationProperty a sh:PropertyShape ;
     sh:message "Optional: an affiliation must have object schema:Organization" ;
     sh:or ( [ sh:class schema:Organization ] [ sh:nodeKind sh:IRI ] ) ;
@@ -724,23 +748,6 @@ cdifd:contactPointProperty a sh:PropertyShape ;
     sh:path schema:contactPoint ;
     sh:severity sh:Info .
 
-cdifd:creatorListMemberProperty a sh:PropertyShape ;
-    sh:message "Each member of a schema:creator @list must be a schema:Person, a schema:Organization or an @id reference." ;
-    sh:or ( [ sh:nodeKind sh:IRI ] [ sh:class schema:Person ] [ sh:class schema:Organization ] ) ;
-    sh:path ( schema:creator [ sh:zeroOrMorePath rdf:rest ] rdf:first ) .
-
-cdifd:creatorProperty a sh:PropertyShape ;
-    sh:message "At least one creator (author/originator) is recommended" ;
-    sh:minCount 1 ;
-    sh:path schema:creator ;
-    sh:severity sh:Warning .
-
-cdifd:creatorValueProperty a sh:PropertyShape ;
-    sh:message "Each schema:creator must be a schema:Person, a schema:Organization, an @id reference, or an @list of those." ;
-    sh:or ( [ sh:nodeKind sh:IRI ] [ sh:class schema:Person ] [ sh:class schema:Organization ] [ sh:property [ sh:minCount 1 ;
-                        sh:path rdf:first ] ] ) ;
-    sh:path schema:creator .
-
 cdifd:datasetSubjectOfProperty a sh:PropertyShape ;
     sh:message "A documented Dataset should carry schema:subjectOf, the catalog record (schema:additionalType dcat:CatalogRecord) describing its metadata; the CDIF core schema requires it of the record's root." ;
     sh:minCount 1 ;
@@ -754,25 +761,12 @@ cdifd:dateModifiedProperty a sh:PropertyShape ;
     sh:path schema:dateModified ;
     sh:pattern "^[0-9]{4}(-(0[1-9]|1[0-2])(-(0[1-9]|[12][0-9]|3[01])(T([01][0-9]|2[0-3]):[0-5][0-9](:[0-5][0-9](\\.[0-9]+)?)?(Z|[+-]([01][0-9]|2[0-3]):[0-5][0-9])?)?)?)?$" .
 
-cdifd:descriptionProperty a sh:PropertyShape ;
-    sh:datatype xsd:string ;
-    sh:message "A description of the resource is recommended for discovery" ;
-    sh:minCount 1 ;
-    sh:path schema:description ;
-    sh:severity sh:Warning .
-
 cdifd:grantNameProperty a sh:PropertyShape ;
     sh:datatype xsd:string ;
     sh:message "a title for the grant must be provided, and must not be empty." ;
     sh:minCount 1 ;
     sh:minLength 1 ;
     sh:path schema:name .
-
-cdifd:keywordsProperty a sh:PropertyShape ;
-    sh:message "Keywords are recommended for discovery" ;
-    sh:minCount 1 ;
-    sh:path schema:keywords ;
-    sh:severity sh:Warning .
 
 cdifd:metadataConformsToPresent a sh:PropertyShape ;
     sh:message "a catalog record must declare at least one dcterms:conformsTo IRI identifying the conventions its serialization follows" ;
@@ -794,13 +788,6 @@ cdifd:metadataSubjectProperty a sh:PropertyShape ;
     sh:nodeKind sh:IRI ;
     sh:path schema:about .
 
-cdifd:nameProperty a sh:PropertyShape ;
-    sh:datatype xsd:string ;
-    sh:message "a name for the dataset must be provided, and must not be empty." ;
-    sh:minCount 1 ;
-    sh:minLength 1 ;
-    sh:path schema:name .
-
 cdifd:organizationNameProperty a sh:PropertyShape ;
     sh:datatype xsd:string ;
     sh:message "a label (schema:name) for the Organization must be provided, and must not be empty" ;
@@ -811,6 +798,54 @@ cdifd:organizationNameProperty a sh:PropertyShape ;
 cdifd:personNameProperty a sh:PropertyShape ;
     sh:datatype xsd:string ;
     sh:message "a name for the person must be provided, and must not be empty." ;
+    sh:minCount 1 ;
+    sh:minLength 1 ;
+    sh:path schema:name .
+
+cdifd:roleNameProperty a sh:PropertyShape ;
+    sh:message "a Role must provide a roleName, ideally the value is a term from a controlled vocabulary or an IRI for a role concept. For terms from a vocabulary, recommend using schema:DefinedTerm" ;
+    sh:minCount 1 ;
+    sh:or ( [ sh:datatype xsd:string ] [ sh:class schema:DefinedTerm ] ) ;
+    sh:path schema:roleName .
+
+cdifd:accessProperty a sh:PropertyShape ;
+    sh:message "At least one of schema:url (landing page) or schema:distribution (download/API) must be provided for resource access" ;
+    sh:minCount 1 ;
+    sh:path [ sh:alternativePath ( schema:url schema:distribution ) ] .
+
+cdifd:creatorListMemberProperty a sh:PropertyShape ;
+    sh:message "Each member of a schema:creator @list must be a schema:Person, a schema:Organization or an @id reference." ;
+    sh:or ( [ sh:nodeKind sh:IRI ] [ sh:class schema:Person ] [ sh:class schema:Organization ] ) ;
+    sh:path ( schema:creator [ sh:zeroOrMorePath rdf:rest ] rdf:first ) .
+
+cdifd:creatorProperty a sh:PropertyShape ;
+    sh:message "At least one creator (author/originator) is recommended" ;
+    sh:minCount 1 ;
+    sh:path schema:creator ;
+    sh:severity sh:Warning .
+
+cdifd:creatorValueProperty a sh:PropertyShape ;
+    sh:message "Each schema:creator must be a schema:Person, a schema:Organization, an @id reference, or an @list of those." ;
+    sh:or ( [ sh:nodeKind sh:IRI ] [ sh:class schema:Person ] [ sh:class schema:Organization ] [ sh:property [ sh:minCount 1 ;
+                        sh:path rdf:first ] ] ) ;
+    sh:path schema:creator .
+
+cdifd:descriptionProperty a sh:PropertyShape ;
+    sh:datatype xsd:string ;
+    sh:message "A description of the resource is recommended for discovery" ;
+    sh:minCount 1 ;
+    sh:path schema:description ;
+    sh:severity sh:Warning .
+
+cdifd:keywordsProperty a sh:PropertyShape ;
+    sh:message "Keywords are recommended for discovery" ;
+    sh:minCount 1 ;
+    sh:path schema:keywords ;
+    sh:severity sh:Warning .
+
+cdifd:nameProperty a sh:PropertyShape ;
+    sh:datatype xsd:string ;
+    sh:message "a name for the dataset must be provided, and must not be empty." ;
     sh:minCount 1 ;
     sh:minLength 1 ;
     sh:path schema:name .
@@ -840,12 +875,6 @@ cdifd:rightsProperty a sh:PropertyShape ;
                         sh:path schema:url ;
                         sh:pattern "^https?:\\/\\/[^\\s]+$" ] ] ) ;
     sh:path [ sh:alternativePath ( schema:license schema:conditionsOfAccess ) ] .
-
-cdifd:roleNameProperty a sh:PropertyShape ;
-    sh:message "a Role must provide a roleName, ideally the value is a term from a controlled vocabulary or an IRI for a role concept. For terms from a vocabulary, recommend using schema:DefinedTerm" ;
-    sh:minCount 1 ;
-    sh:or ( [ sh:datatype xsd:string ] [ sh:class schema:DefinedTerm ] ) ;
-    sh:path schema:roleName .
 
 cdifd:termLabelProperty a sh:PropertyShape ;
     sh:datatype xsd:string ;
