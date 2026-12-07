@@ -13,7 +13,7 @@
   "schema:identifier": {
     "@type": ["schema:PropertyValue"],
     "schema:description": "ARK identifier for the dataset",
-    "schema:propertyID": "https://registry.identifiers.org/registry/ark",
+    "schema:propertyID": {"@id": "https://registry.identifiers.org/registry/ark"},
     "schema:value": "ark:/99152/63v4yo3eeqepj0",
     "schema:url": "https://n2t.net/ark:/99152/63v4yo3eeqepj0"
   },

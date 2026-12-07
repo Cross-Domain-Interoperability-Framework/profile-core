@@ -17,7 +17,7 @@
     "@type": [
       "schema:PropertyValue"
     ],
-    "schema:propertyID": "https://registry.identifiers.org/registry/doi",
+    "schema:propertyID": {"@id": "https://registry.identifiers.org/registry/doi"},
     "schema:value": "10.60707/zh1b-jk54",
     "schema:url": "https://doi.org/10.60707/zh1b-jk54"
   },
@@ -84,7 +84,7 @@
             "schema:Product"
           ],
           "schema:additionalType": [
-            "nxs:BaseClass/NXinstrument"
+            {"@id": "nxs:BaseClass/NXinstrument"}
           ],
           "schema:name": "Thermo Fisher ARGUS VI",
           "schema:identifier": "TFA5"
@@ -95,7 +95,7 @@
           "schema:Place"
         ],
         "schema:additionalType": [
-          "nxs:BaseClass/NXsource"
+          {"@id": "nxs:BaseClass/NXsource"}
         ],
         "schema:identifier": "https://ror.org/02n415q13",
         "schema:name": [

@@ -17,7 +17,7 @@
     "@type": [
       "schema:PropertyValue"
     ],
-    "schema:propertyID": "https://registry.identifiers.org/registry/doi",
+    "schema:propertyID": {"@id": "https://registry.identifiers.org/registry/doi"},
     "schema:value": "10.60707/5856-1y66",
     "schema:url": "https://doi.org/10.60707/5856-1y66"
   },
@@ -58,7 +58,7 @@
             "schema:Product"
           ],
           "schema:additionalType": [
-            "nxs:BaseClass/NXinstrument"
+            {"@id": "nxs:BaseClass/NXinstrument"}
           ],
           "schema:name": "Hitachi HF5000",
           "schema:identifier": "HF5000"
@@ -69,7 +69,7 @@
           "schema:Place"
         ],
         "schema:additionalType": [
-          "nxs:BaseClass/NXsource"
+          {"@id": "nxs:BaseClass/NXsource"}
         ],
         "schema:identifier": "https://ror.org/03m2x1q45",
         "schema:name": [

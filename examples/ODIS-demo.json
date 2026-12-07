@@ -13,7 +13,7 @@
   "schema:identifier": {
     "@id": "https://doi.org/10.5066/F7VX0DMQ",
     "@type": ["schema:PropertyValue"],
-    "schema:propertyID": "https://registry.identifiers.org/registry/doi",
+    "schema:propertyID": {"@id": "https://registry.identifiers.org/registry/doi"},
     "schema:value": "doi:10.5066/F7VX0DMQ",
     "schema:url": "https://doi.org/10.5066/F7VX0DMQ"
   },

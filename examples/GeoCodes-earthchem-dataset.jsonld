@@ -71,7 +71,7 @@
     "@type": [
       "schema:PropertyValue"
     ],
-    "schema:propertyID": "https://registry.identifiers.org/registry/doi",
+    "schema:propertyID": {"@id": "https://registry.identifiers.org/registry/doi"},
     "schema:value": "doi:10.1594/IEDA/100696",
     "schema:url": "https://doi.org/10.1594/IEDA/100696"
   },
