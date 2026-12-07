@@ -60,7 +60,7 @@ Building on the [object-reference](#object-reference) convention, CDIF profiles 
 
 Free-label strings (`"temperature"`, `"MaterialSample"`) remain valid as string values. `schema:DefinedTerm` objects also satisfy the rule.
 
-This profile's SHACL rules (`coreRules.shacl`) check this rule on every `schema:propertyID` and `schema:additionalType` value, and report a `sh:Violation` for a URI-shaped string literal. An object passes the check when it has an `@id` or is typed `schema:DefinedTerm`.
+This profile's SHACL rules (`coreRules.shacl`) check this rule on every `schema:propertyID` and `schema:additionalType` value, and report a `sh:Violation` for a URI-shaped string literal. An object passes the check when it has an `@id` or is typed `schema:DefinedTerm`. An inline `skos:Concept` used as `schema:additionalType` therefore needs an `@id`; the JSON Schema requires it too.
 
 Correct:
 
@@ -380,7 +380,7 @@ This profile applies to description of resources that can be described using the
 |`schema:url`|Required if no distribution|string.uri|
 |`schema:distribution`|Required if no url, Repeatable|[DataDownload](#data-download) or [WebAPI](#web-api)|
 |`schema:description`|Optional|string|
-|`schema:additionalType`|Optional, Repeatable|string, [object reference](#object-reference), [DefinedTerm](#defined-term) or skos:Concept; URI-shaped values must be `{"@id": "..."}` (see [URI-shape values](#uri-shape-values-in-propertyid-and-additionaltype))|
+|`schema:additionalType`|Optional, Repeatable|string, [object reference](#object-reference), [DefinedTerm](#defined-term) or skos:Concept (an inline concept needs an `@id`); URI-shaped values must be `{"@id": "..."}` (see [URI-shape values](#uri-shape-values-in-propertyid-and-additionaltype))|
 |`schema:sameAs`|Optional, Repeatable|string, [object reference](#object-reference), or [PropertyValue](#propertyvalue-identifier)|
 |`schema:version`|Optional|string or number|
 |`schema:inLanguage`|Optional|string|
@@ -473,7 +473,7 @@ CHOICE at least one of two options:
 ### schema:additionalType
 
 * **Cardinality:** Optional, Repeatable
-* **Content:** string, [object reference](#object-reference), [DefinedTerm](#defined-term) or skos:Concept; URI-shaped values must be `{"@id": "..."}` (see [URI-shape values](#uri-shape-values-in-propertyid-and-additionaltype))
+* **Content:** string, [object reference](#object-reference), [DefinedTerm](#defined-term) or skos:Concept (an inline concept needs an `@id`); URI-shaped values must be `{"@id": "..."}` (see [URI-shape values](#uri-shape-values-in-propertyid-and-additionaltype))
 * **Description:** Use to assert semantics for the JSON object using concepts from other vocabularies. Type assertions here are purely for semantic information, and do not imply presence of properties assigned to a class in some other vocabulary.
 
 ### schema:sameAs
@@ -928,7 +928,7 @@ An organisation acting as an agent for the described resource, or as a person's 
 |`schema:name`|Required if no identifier|string|
 |`schema:identifier`|Required if no name|string.uri or [PropertyValue-(identifier)](#propertyvalue-identifier)|
 |`@id`|Optional|string.uri|
-|`schema:additionalType`|Optional, Repeatable|string, [object reference](#object-reference), [DefinedTerm](#defined-term) or skos:Concept; URI-shaped values must be `{"@id": "..."}` (see [URI-shape values](#uri-shape-values-in-propertyid-and-additionaltype))|
+|`schema:additionalType`|Optional, Repeatable|string, [object reference](#object-reference), [DefinedTerm](#defined-term) or skos:Concept (an inline concept needs an `@id`); URI-shaped values must be `{"@id": "..."}` (see [URI-shape values](#uri-shape-values-in-propertyid-and-additionaltype))|
 |`schema:alternateName`|Optional|string|
 |`schema:description`|Optional|string|
 |`schema:sameAs`|Optional, Repeatable|string, [object reference](#object-reference)|
@@ -960,7 +960,7 @@ An organisation acting as an agent for the described resource, or as a person's 
 ### schema:additionalType
 
 * **Cardinality:** Optional, Repeatable
-* **Content:** string, [object reference](#object-reference), [DefinedTerm](#defined-term) or skos:Concept; URI-shaped values must be `{"@id": "..."}` (see [URI-shape values](#uri-shape-values-in-propertyid-and-additionaltype))
+* **Content:** string, [object reference](#object-reference), [DefinedTerm](#defined-term) or skos:Concept (an inline concept needs an `@id`); URI-shaped values must be `{"@id": "..."}` (see [URI-shape values](#uri-shape-values-in-propertyid-and-additionaltype))
 * **Description:** other type names or identifiers to classify an organisation in more detail
 
 ### schema:alternateName
