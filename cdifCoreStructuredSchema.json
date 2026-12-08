@@ -46,6 +46,9 @@
         "geosparql": {
           "const": "http://www.opengis.net/ont/geosparql#"
         },
+        "sf": {
+          "const": "http://www.opengis.net/ont/sf#"
+        },
         "cdi": {
           "const": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/"
         },
@@ -270,7 +273,10 @@
                     "type": "string",
                     "description": "Unit of measure, e.g. 'pixel'."
                   }
-                }
+                },
+                "required": [
+                  "schema:value"
+                ]
               },
               "schema:height": {
                 "type": "object",
@@ -294,7 +300,10 @@
                     "type": "string",
                     "description": "Unit of measure, e.g. 'pixel'."
                   }
-                }
+                },
+                "required": [
+                  "schema:value"
+                ]
               },
               "spdx:checksum": {
                 "type": "object",
@@ -314,7 +323,9 @@
                     "type": "string"
                   },
                   "spdx:checksumValue": {
-                    "type": "string"
+                    "type": "string",
+                    "pattern": "^[0-9a-fA-F]+$",
+                    "description": "The checksum as hexadecimal digits."
                   }
                 },
                 "required": [
@@ -413,19 +424,23 @@
               },
               "schema:termsOfService": {
                 "description": "Description of access privileges required to use the API, e.g. registration, licensing, payments. Note that access constraints applying to all distributions of the resource should be specified in the access constraints for the resource description as a whole.",
-                "anyOf": [
-                  {
-                    "type": "string",
-                    "default": "not specified"
-                  },
-                  {
-                    "$ref": "#/$defs/ObjectReference",
-                    "description": "a reference to a terms-of-service document"
-                  },
-                  {
-                    "$ref": "#/$defs/Reference"
-                  }
-                ]
+                "type": "array",
+                "items": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "default": "not specified"
+                    },
+                    {
+                      "$ref": "#/$defs/ObjectReference",
+                      "description": "a reference to a terms-of-service document"
+                    },
+                    {
+                      "$ref": "#/$defs/Reference"
+                    }
+                  ]
+                },
+                "minItems": 1
               },
               "schema:documentation": {
                 "description": "a document that provides a machine-actionable description of a service instance. Examples include OpenAPI documents, OGC Capabilities documents. Software designed to utilise a particular service type will typically include functionality to parse such a description document and engage with the service endpoint. If such a document is available for the service instance providing the resource distribution, it should be included in the distribution metadata.",
@@ -711,12 +726,17 @@
                 "type": "string",
                 "description": "registered MIME types are expected"
               }
-            }
+            },
+            "required": [
+              "@type",
+              "schema:url"
+            ]
           }
         },
         "required": [
           "@type",
-          "schema:linkRelationship"
+          "schema:linkRelationship",
+          "schema:target"
         ]
       }
     },
@@ -1625,7 +1645,8 @@
               "minItems": 1
             },
             "schema:email": {
-              "type": "string"
+              "type": "string",
+              "pattern": "^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}$"
             },
             "schema:url": {
               "type": "string",
