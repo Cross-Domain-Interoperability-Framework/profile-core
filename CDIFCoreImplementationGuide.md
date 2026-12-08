@@ -788,7 +788,7 @@ Provides information to request data through a web accessible service endpoint. 
 |-|-|-|
 |`@type`|**Required**, Repeatable|string.uri; the list must include 'WebAPI'|
 |`schema:serviceType`|**Required**|string or [DefinedTerm](#defined-term)|
-|`schema:termsOfService`|**Required**|string or [LabeledLink](#labeled-link)|
+|`schema:termsOfService`|**Required**, Repeatable|array of string, [object reference](#object-reference) or [LabeledLink](#labeled-link), at least one|
 |`schema:potentialAction`|**Required**, Repeatable|[Action](#action)|
 |`schema:documentation`|Optional|string or [LabeledLink](#labeled-link)|
 
@@ -806,8 +806,8 @@ Provides information to request data through a web accessible service endpoint. 
 
 ### schema:termsOfService
 
-* **Cardinality:** Required
-* **Content:** string or [LabeledLink](#labeled-link)
+* **Cardinality:** Required, Repeatable
+* **Content:** array of string, [object reference](#object-reference) or [LabeledLink](#labeled-link), at least one
 * **Description:** Description of access privileges required to use the API, e.g. registration, licensing, payments. Note that access constraints applying to all distributions of the resource should be specified in the access constraints for the resource description as a whole.
 
 ### schema:documentation
@@ -1343,7 +1343,7 @@ This is the type used for links that have an associated semantic conveyed by the
 |-|-|-|
 |`@type`|**Required**, Repeatable|string.uri; the list must include 'LinkRole'|
 |`schema:linkRelationship`|**Required**|string or [DefinedTerm](#defined-term)|
-|`schema:target`|Optional|[EntryPoint](#entrypoint)|
+|`schema:target`|**Required**|[EntryPoint](#entrypoint), with `schema:url`|
 
 ### @type
 
@@ -1358,9 +1358,9 @@ This is the type used for links that have an associated semantic conveyed by the
 
 ### schema:target
 
-* **Cardinality:** Optional
-* **Content:** [EntryPoint](#entrypoint)
-* **Description:** URL for link target, along with a label and encoding format for the target resource.
+* **Cardinality:** Required
+* **Content:** [EntryPoint](#entrypoint), with `schema:url`
+* **Description:** URL for link target, along with a label and encoding format for the target resource. The target is typed `schema:EntryPoint` and must give its `schema:url`.
 
 ## PropertyValue-(identifier)
 
@@ -1408,7 +1408,7 @@ A checksum for a downloadable file. The value of a Data Download's `spdx:checksu
 |-|-|-|
 |`@type`|**Required**, Repeatable|string.uri; the list must include 'spdx:Checksum'|
 |`spdx:algorithm`|**Required**|string|
-|`spdx:checksumValue`|**Required**|string|
+|`spdx:checksumValue`|**Required**|string of hexadecimal digits|
 
 ### @type
 
@@ -1424,6 +1424,6 @@ A checksum for a downloadable file. The value of a Data Download's `spdx:checksu
 ### spdx: checksumValue
 
 * **Cardinality:** Required
-* **Content:** string
-* **Description:** the checksum string.
+* **Content:** string of hexadecimal digits
+* **Description:** the checksum, written as hexadecimal digits (`0-9`, `a-f`, `A-F`).
 
