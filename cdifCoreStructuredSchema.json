@@ -1135,6 +1135,10 @@
             },
             {
               "$ref": "#/$defs/Organization"
+            },
+            {
+              "$ref": "#/$defs/ObjectReference",
+              "description": "An object reference (an @id only) to a Person or Organization described elsewhere in the document."
             }
           ]
         },
@@ -1173,7 +1177,14 @@
               "description": "locator to access a landing page for the collection or catalog"
             },
             "schema:identifier": {
-              "$ref": "#/$defs/Identifier",
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "$ref": "#/$defs/Identifier"
+                }
+              ],
               "description": "identifier for the collection or catalog; use identifier_type to provide information on identifier scheme and context for identifier"
             }
           }
