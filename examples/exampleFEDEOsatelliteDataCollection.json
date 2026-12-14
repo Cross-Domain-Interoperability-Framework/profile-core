@@ -23,7 +23,7 @@
         "schema:WebAPI"
       ],
       "schema:name": "urn:eop:DLR:EOWEB:Water_Parameter_North_Sea_MERIS_10-days_maps",
-      "schema:serviceType": "OpenSearch",
+      "schema:serviceType": ["OpenSearch"],
       "schema:termsOfService": "Nutzungseinschränkungen: DLR not liable for damage resulting from use",
       "schema:potentialAction": [
         {

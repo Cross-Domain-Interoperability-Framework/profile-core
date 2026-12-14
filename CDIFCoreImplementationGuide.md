@@ -787,7 +787,7 @@ Provides information to request data through a web accessible service endpoint. 
 |property|cardinality|content|
 |-|-|-|
 |`@type`|**Required**, Repeatable|string.uri; the list must include 'WebAPI'|
-|`schema:serviceType`|**Required**|string or [DefinedTerm](#defined-term)|
+|`schema:serviceType`|**Required**, Repeatable|array of: string, [object reference](#object-reference), [DefinedTerm](#defined-term), or skos:Concept|
 |`schema:termsOfService`|**Required**, Repeatable|array of string, [object reference](#object-reference) or [LabeledLink](#labeled-link), at least one|
 |`schema:potentialAction`|**Required**, Repeatable|[Action](#action)|
 |`schema:documentation`|Optional|string or [LabeledLink](#labeled-link)|
@@ -800,8 +800,8 @@ Provides information to request data through a web accessible service endpoint. 
 
 ### schema:serviceType
 
-* **Cardinality:** Required
-* **Content:** string or [DefinedTerm](#defined-term)
+* **Cardinality:** Required, Repeatable
+* **Content:** array of: string, [object reference](#object-reference), [DefinedTerm](#defined-term), or skos:Concept
 * **Description:** Specify the kind of service. Ideally this should be a resolvable identifier. Currently there is no widely adopted registry for serviceType identifiers. Services might be defined at different levels of granularity, and classifications might focus on function, data formats, thematic content, security, or other aspects of the service definition. For interoperability, there must be an external arrangement between data providers and consumers on the strings that will be used to specify service types.
 
 ### schema:termsOfService
@@ -929,7 +929,7 @@ An organisation acting as an agent for the described resource, or as a person's 
 |`schema:identifier`|Required if no name|string.uri or [PropertyValue-(identifier)](#propertyvalue-identifier)|
 |`@id`|Optional|string.uri|
 |`schema:additionalType`|Optional, Repeatable|string, [object reference](#object-reference), [DefinedTerm](#defined-term) or skos:Concept (an inline concept needs an `@id`); URI-shaped values must be `{"@id": "..."}` (see [URI-shape values](#uri-shape-values-in-propertyid-and-additionaltype))|
-|`schema:alternateName`|Optional|string|
+|`schema:alternateName`|Optional, Repeatable|array of string|
 |`schema:description`|Optional|string|
 |`schema:sameAs`|Optional, Repeatable|string, [object reference](#object-reference)|
 
@@ -965,8 +965,8 @@ An organisation acting as an agent for the described resource, or as a person's 
 
 ### schema:alternateName
 
-* **Cardinality:** Optional
-* **Content:** string
+* **Cardinality:** Optional, Repeatable
+* **Content:** array of string
 * **Description:** other labels by which the organisation might be known
 
 ### schema:description
@@ -994,7 +994,7 @@ Object representing a person.
 |`schema:identifier`|Required if no name|string.uri or [PropertyValue-(identifier)](#propertyvalue-identifier)|
 |`@id`|Optional|string.uri|
 |`schema:description`|Optional|string|
-|`schema:alternateName`|Optional|string|
+|`schema:alternateName`|Optional, Repeatable|array of string|
 |`schema:affiliation`|Optional|[Organization](#organization)|
 |`schema:contactPoint`|Optional|[ContactPoint](#contactpoint)|
 |`schema:sameAs`|Optional, Repeatable|string, [object reference](#object-reference)|
@@ -1031,8 +1031,8 @@ Object representing a person.
 
 ### schema:alternateName
 
-* **Cardinality:** Optional
-* **Content:** string
+* **Cardinality:** Optional, Repeatable
+* **Content:** array of string
 * **Description:** Other names by which the person is known.
 
 ### schema:affiliation
@@ -1228,7 +1228,7 @@ Use to document the URL that is the target for invoking an action, or that is th
 |`schema:httpMethod`|Optional, Repeatable|string, one of GET, PUT, POST, PATCH, DELETE, COPY, HEAD, OPTIONS, PROPFIND|
 |`schema:contentType`|Optional, Repeatable|string, MIME Type|
 |`schema:description`|Optional|string|
-|`schema:encodingFormat`|Optional|string, MIME Type|
+|`schema:encodingFormat`|Optional, Repeatable|array of string (MIME type)|
 |`schema:name`|Optional|string|
 |`schema:url`|Optional (recommended)|string.url|
 
@@ -1267,7 +1267,7 @@ Properties for the target of a [LinkRole](#linkrole):
 
 ### schema:encodingFormat
 
-* **Cardinality:** Optional
+* **Cardinality:** Optional, Repeatable
 * **Content:** string, MIME Type
 * **Description:** MIME type / media type identifier for the representation returned from the URL.
 
@@ -1407,7 +1407,7 @@ A checksum for a downloadable file. The value of a Data Download's `spdx:checksu
 |property|cardinality|content|
 |-|-|-|
 |`@type`|**Required**, Repeatable|string.uri; the list must include 'spdx:Checksum'|
-|`spdx:algorithm`|**Required**|string|
+|`spdx:algorithm`|**Required**|string, [object reference](#object-reference), [DefinedTerm](#defined-term), or skos:Concept|
 |`spdx:checksumValue`|**Required**|string of hexadecimal digits|
 
 ### @type
@@ -1418,7 +1418,7 @@ A checksum for a downloadable file. The value of a Data Download's `spdx:checksu
 ### spdx:algorithm
 
 * **Cardinality:** Required
-* **Content:** string
+* **Content:** string, [object reference](#object-reference), [DefinedTerm](#defined-term), or skos:Concept
 * **Description:** Name or identifier for the algorithm used to calculate the checksum.
 
 ### spdx: checksumValue
