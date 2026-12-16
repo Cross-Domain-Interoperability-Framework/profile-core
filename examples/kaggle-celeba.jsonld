@@ -21,13 +21,7 @@
     "technique, computer vision"
   ],
   "schema:license": [
-    {
-      "@type": [
-        "schema:CreativeWork"
-      ],
-      "schema:name": "Other (specified in description)",
-      "schema:url": ""
-    }
+    "Other (specified in description)"
   ],
   "schema:identifier": "29561",
   "schema:includedInDataCatalog": {
