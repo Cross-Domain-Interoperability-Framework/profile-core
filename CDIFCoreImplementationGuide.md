@@ -664,7 +664,7 @@ An accessible collection of data. The data might be metadata (about other resour
 
 |property|cardinality|content|
 |-|-|-|
-|`@type`|Optional, Repeatable|string.uri; the list must include 'DataCatalog'|
+|`@type`|**Required**, Repeatable|string.uri; the list must include 'DataCatalog'|
 |`@id`|Optional|string.uri|
 |`schema:name`|Optional|string|
 |`schema:url`|Optional|string.url|
@@ -672,7 +672,7 @@ An accessible collection of data. The data might be metadata (about other resour
 
 ### @type
 
-* **Cardinality:** Optional, Repeatable
+* **Cardinality:** Required, Repeatable
 * **Content:** string.uri; the list must include 'DataCatalog'
 
 ### @id
@@ -832,14 +832,14 @@ An operation offered by a [Web API](#web-api), given as a value of its `potentia
 |-|-|-|
 |`schema:name`|**Required**|string|
 |`schema:target`|**Required**|[EntryPoint](#entrypoint)|
-|`@type`|Optional, Repeatable|string.uri|
+|`@type`|**Required**, Repeatable|string.uri|
 |`schema:result`|Optional|[DataDownload](#data-download)|
 |`schema:object`|Optional|Thing|
 |`query-input`|Optional, Repeatable|[PropertyValueSpecification](#propertyvaluespecification)|
 
 ### @type
 
-* **Cardinality:** Optional, Repeatable
+* **Cardinality:** Required, Repeatable
 * **Content:** string.uri
 * **Description:** The rdf type default is 'Action', but any of these schema.org actions will validate: {Action, AssessAction, ConsumeAction, ControlAction, CreateAction, DeleteAction, FindAction, InteractAction, MoveAction, PlayAction, SearchAction, TransferAction, UpdateAction}
 
@@ -883,13 +883,13 @@ Description of the kind of value expected for a parameter value.
 |-|-|-|
 |`schema:valueName`|**Required**|string|
 |`schema:description`|**Required**|string|
-|`@type`|Optional, Repeatable|string.uri; the list must include 'PropertyValueSpecification'|
+|`@type`|**Required**, Repeatable|string.uri; the list must include 'PropertyValueSpecification'|
 |`schema:valueRequired`|Optional|boolean|
 |`schema:valuePattern`|Optional|string|
 
 ### @type
 
-* **Cardinality:** Optional, Repeatable
+* **Cardinality:** Required, Repeatable
 * **Content:** string.uri; the list must include 'PropertyValueSpecification'
 
 ### schema:valueName
@@ -943,7 +943,7 @@ An organisation acting as an agent for the described resource, or as a person's 
 
 * **Cardinality:** Required, Repeatable
 * **Content:** string.uri; the list must include 'Organization'
-* **Description:** rdf:type, list must include Organization, but other schema.org types can be added for more precision: FundingAgency, Consortium, Corporation, EducationalOrganization, FundingScheme, GovernmentOrganization, NGO, Project, ResearchOrganization, defined by enumeration in the schema.
+* **Description:** rdf:type; the list must include schema:Organization. Other types may be added beside it for more precision, for example schema:FundingAgency, schema:Consortium or schema:ResearchOrganization; the kind of organization may be given in schema:additionalType instead.
 
 ### schema:name
 
@@ -995,7 +995,7 @@ Object representing a person.
 |`@id`|Optional|string.uri|
 |`schema:description`|Optional|string|
 |`schema:alternateName`|Optional, Repeatable|array of string|
-|`schema:affiliation`|Optional|[Organization](#organization)|
+|`schema:affiliation`|Optional, Repeatable|[Organization](#organization), or an array of [Organization](#organization)|
 |`schema:contactPoint`|Optional|[ContactPoint](#contactpoint)|
 |`schema:sameAs`|Optional, Repeatable|string, [object reference](#object-reference)|
 
@@ -1037,9 +1037,9 @@ Object representing a person.
 
 ### schema:affiliation
 
-* **Cardinality:** Optional
-* **Content:** [Organization](#organization)
-* **Description:** Organization that the person is associated with.
+* **Cardinality:** Optional, Repeatable
+* **Content:** [Organization](#organization), or an array of [Organization](#organization)
+* **Description:** Organization, or organizations, that the person is associated with.
 
 ### schema:contactPoint
 
@@ -1064,12 +1064,12 @@ A source of funding or other material support for the described resource, given 
 |`schema:identifier`|Required if no name or funder|string.uri or [PropertyValue-(identifier)](#propertyvalue-identifier)|
 |`schema:name`|Required if no identifier or funder|string|
 |`schema:funder`|Required if no identifier or name|[object reference](#object-reference), [Person](#person), or [Organization](#organization)|
-|`@type`|Optional, Repeatable|string.uri; the list must include 'MonetaryGrant'|
+|`@type`|**Required**, Repeatable|string.uri; the list must include 'MonetaryGrant'|
 |`schema:description`|Optional|string|
 
 ### @type
 
-* **Cardinality:** Optional, Repeatable
+* **Cardinality:** Required, Repeatable
 * **Content:** string.uri; the list must include 'MonetaryGrant'
 
 CHOICE (at least one of identifier, name, or funder
@@ -1224,7 +1224,7 @@ Use to document the URL that is the target for invoking an action, or that is th
 |property|cardinality|content|
 |-|-|-|
 |`schema:urlTemplate`|**Required**|string|
-|`@type`|Optional, Repeatable|string. Uri; the list must include "EntryPoint"|
+|`@type`|**Required**, Repeatable|string. Uri; the list must include "EntryPoint"|
 |`schema:httpMethod`|Optional, Repeatable|string, one of GET, PUT, POST, PATCH, DELETE, COPY, HEAD, OPTIONS, PROPFIND|
 |`schema:contentType`|Optional, Repeatable|string, MIME Type|
 |`schema:description`|Optional|string|
@@ -1234,7 +1234,7 @@ Use to document the URL that is the target for invoking an action, or that is th
 
 ### @type
 
-* **Cardinality:** Optional, Repeatable
+* **Cardinality:** Required, Repeatable
 * **Content:** string. Uri; the list must include "EntryPoint"
 
 Properties for the target of an [Action](#action):
@@ -1292,7 +1292,7 @@ A link to a work at a URL, such as a licence, a terms-of-service document or a m
 |property|cardinality|content|
 |-|-|-|
 |`@type`|**Required**, Repeatable|string.uri; the list must include 'CreativeWork'|
-|`schema:url`|Required if @type contains 'CreativeWork'|string:uri|
+|`schema:url`|**Required**|string:uri|
 |`schema:name`|Optional|string|
 |`schema:description`|Optional|string|
 |`dcat:hadRole`|Optional|dcat:Role node, string, [object reference](#object-reference), [DefinedTerm](#defined-term) or skos:Concept|
@@ -1305,7 +1305,7 @@ A link to a work at a URL, such as a licence, a terms-of-service document or a m
 
 ### schema:url
 
-* **Cardinality:** Required if @type contains 'CreativeWork'
+* **Cardinality:** Required
 * **Content:** string:uri
 * **Description:** URL for web location to GET the resource
 
